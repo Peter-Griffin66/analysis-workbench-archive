@@ -1,17 +1,23 @@
 """Portable application entry point and optional installation-free smoke check."""
-import os,sys,traceback
+
+import os, sys, traceback
 from app_paths import ROOT
 
-def run():
- if '--package-check' in sys.argv:
-  os.environ['QT_QPA_PLATFORM']='offscreen'
-  from package_check import check
-  return check()
- from demo_app import main
- return main()
 
-if __name__=='__main__':
- try:sys.exit(run())
- except Exception:
-  (ROOT/'启动错误.log').write_text(traceback.format_exc(),encoding='utf-8')
-  raise
+def run():
+    if "--package-check" in sys.argv:
+        os.environ["QT_QPA_PLATFORM"] = "offscreen"
+        from package_check import check
+
+        return check()
+    from demo_app import main
+
+    return main()
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(run())
+    except Exception:
+        (ROOT / "启动错误.log").write_text(traceback.format_exc(), encoding="utf-8")
+        raise
