@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+# Runtime output created next to the program (not source)
+工作区/
+报告导出/
+图表导出/
+图表截图/
+导出结果/
+运行截图/
+启动错误.log
+error.log
+打包运行验证.json
