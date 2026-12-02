@@ -1,0 +1,1880 @@
+{
+ "title": "美亚样本片段演示",
+ "note": "17 条原始记录，9 组匹配预览；按来源户名展示，归属与同笔匹配未正式审批。仅演示所选片段，未全量导入。",
+ "files": {
+  "测试数据/话单数据/沈海辰(AA).xlsx": "63c0631917687cf6487e0f69035f312a54a69a44d3941d35d2ed088ca9f1e744",
+  "测试数据/话单数据/赵南星(AAA).xlsx": "9205cecc5e87801d402b3bc32cc2369396e41a5b3177468f461335db54339cec",
+  "测试数据/话单数据/李三才(AAA2).xlsx": "e004def0cce8abf792b7c7287472db04050d1fb00f12cd7a1a0a4ebca8d48f8d",
+  "测试数据/话单数据/周兰（AAA1）.xlsx": "0ded3a26575d66450f6741bd663917a57b5c16f34aa7371b07070ca3f716c3d0",
+  "测试数据/账单数据/沈海辰（AA）.xlsx": "a2b7020862f8c0d928491199eb7b063932d18df508be8bcb49da34decde8d236",
+  "测试数据/账单数据/杨晴（A）.xlsx": "bf0de7da6f053fb30520e8b969e3c4efec4d271fbb343ebe46620e4a60a5021b",
+  "测试数据/账单数据/施璐(B).xlsx": "d97cc467df01b2cf8345411fc158433333bbe90d340b35033fa871ac22b3c003",
+  "测试数据/账单数据/杨木木（BB）.xlsx": "8bfa530025b13541be3880f10258220cb508f5a27718c2f92fc2a04bf8b51715",
+  "测试数据/账单数据/朱离(BB1).xlsx": "4e05993007d1423dfb8fcce42c9af28325f9dcbced6957e01a5bd0e812e55888"
+ },
+ "groups": [
+  {
+   "id": "c1",
+   "kind": "calls",
+   "from": "沈海辰",
+   "to": "赵南星",
+   "from_id": "13696801278",
+   "to_id": "13696801256",
+   "time": "2016-02-20 19:23:21",
+   "end_time": "2016-02-20 19:23:21",
+   "amount": null,
+   "currency": "",
+   "duration": 103,
+   "issues": [
+    "时长冲突"
+   ],
+   "status": "时长冲突",
+   "sources": [
+    {
+     "file": "沈海辰(AA).xlsx",
+     "path": "测试数据/话单数据/沈海辰(AA).xlsx",
+     "sha256": "63c0631917687cf6487e0f69035f312a54a69a44d3941d35d2ed088ca9f1e744",
+     "sheet": "Sheet1",
+     "row": 2,
+     "raw": {
+      "用户号码": {
+       "value": "13696801278",
+       "cell": "A2",
+       "type": "s"
+      },
+      "对方号码": {
+       "value": "13696801256",
+       "cell": "B2",
+       "type": "s"
+      },
+      "通话时间": {
+       "value": "2016-02-20 19:23:21 星期三",
+       "cell": "C2",
+       "type": "s"
+      },
+      "呼叫类型": {
+       "value": "主叫",
+       "cell": "D2",
+       "type": "s"
+      },
+      "通话时长": {
+       "value": "1分43秒",
+       "cell": "E2",
+       "type": "s"
+      },
+      "用户机主信息": {
+       "value": "沈海辰",
+       "cell": "F2",
+       "type": "s"
+      },
+      "对方机主信息": {
+       "value": "赵南星",
+       "cell": "G2",
+       "type": "s"
+      },
+      "业务类型": {
+       "value": "通话",
+       "cell": "H2",
+       "type": "s"
+      },
+      "用户号码归属地": {
+       "value": null,
+       "cell": "I2",
+       "type": "n"
+      },
+      "对方号码归属地": {
+       "value": "福建福州市",
+       "cell": "J2",
+       "type": "s"
+      },
+      "用户通话地": {
+       "value": "福建福州市",
+       "cell": "K2",
+       "type": "s"
+      },
+      "用户lac": {
+       "value": "24607",
+       "cell": "L2",
+       "type": "s"
+      },
+      "用户基站": {
+       "value": "49593",
+       "cell": "M2",
+       "type": "s"
+      },
+      "用户imei": {
+       "value": "448027621001111",
+       "cell": "N2",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 19:23:21",
+     "from_id": "13696801278",
+     "to_id": "13696801256",
+     "from_name": "沈海辰",
+     "to_name": "赵南星",
+     "direction": "主叫",
+     "amount": null,
+     "currency": "",
+     "duration": 103
+    },
+    {
+     "file": "赵南星(AAA).xlsx",
+     "path": "测试数据/话单数据/赵南星(AAA).xlsx",
+     "sha256": "9205cecc5e87801d402b3bc32cc2369396e41a5b3177468f461335db54339cec",
+     "sheet": "Sheet1",
+     "row": 9,
+     "raw": {
+      "用户号码": {
+       "value": "13696801256",
+       "cell": "A9",
+       "type": "s"
+      },
+      "对方机主信息": {
+       "value": "沈海辰",
+       "cell": "B9",
+       "type": "s"
+      },
+      "对方号码": {
+       "value": "13696801278",
+       "cell": "C9",
+       "type": "s"
+      },
+      "通话时间": {
+       "value": "2016-02-20 19:23:21 星期三",
+       "cell": "D9",
+       "type": "s"
+      },
+      "呼叫类型": {
+       "value": "被叫",
+       "cell": "E9",
+       "type": "s"
+      },
+      "通话时长": {
+       "value": "1分38秒",
+       "cell": "F9",
+       "type": "s"
+      },
+      "用户机主信息": {
+       "value": "赵南星",
+       "cell": "G9",
+       "type": "s"
+      },
+      "业务类型": {
+       "value": "通话",
+       "cell": "H9",
+       "type": "s"
+      },
+      "用户号码归属地": {
+       "value": "福建福州市",
+       "cell": "I9",
+       "type": "s"
+      },
+      "对方号码归属地": {
+       "value": "福建福州市",
+       "cell": "J9",
+       "type": "s"
+      },
+      "用户通话地": {
+       "value": "福建福州市",
+       "cell": "K9",
+       "type": "s"
+      },
+      "用户lac": {
+       "value": "24607",
+       "cell": "L9",
+       "type": "s"
+      },
+      "用户基站": {
+       "value": "49593",
+       "cell": "M9",
+       "type": "s"
+      },
+      "用户imei": {
+       "value": "448027621001111",
+       "cell": "N9",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 19:23:21",
+     "from_id": "13696801278",
+     "to_id": "13696801256",
+     "from_name": "沈海辰",
+     "to_name": "赵南星",
+     "direction": "被叫",
+     "amount": null,
+     "currency": "",
+     "duration": 98
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "kind": "calls",
+   "from": "赵南星",
+   "to": "沈海辰",
+   "from_id": "13696801256",
+   "to_id": "13696801278",
+   "time": "2016-02-20 19:54:22",
+   "end_time": "2016-02-20 19:54:22",
+   "amount": null,
+   "currency": "",
+   "duration": 56,
+   "issues": [],
+   "status": "双边一致 · 匹配预览",
+   "sources": [
+    {
+     "file": "沈海辰(AA).xlsx",
+     "path": "测试数据/话单数据/沈海辰(AA).xlsx",
+     "sha256": "63c0631917687cf6487e0f69035f312a54a69a44d3941d35d2ed088ca9f1e744",
+     "sheet": "Sheet1",
+     "row": 127,
+     "raw": {
+      "用户号码": {
+       "value": "13696801278",
+       "cell": "A127",
+       "type": "s"
+      },
+      "对方号码": {
+       "value": "13696801256",
+       "cell": "B127",
+       "type": "s"
+      },
+      "通话时间": {
+       "value": "2016-02-20 19:54:22 星期三",
+       "cell": "C127",
+       "type": "s"
+      },
+      "呼叫类型": {
+       "value": "被叫",
+       "cell": "D127",
+       "type": "s"
+      },
+      "通话时长": {
+       "value": "56秒",
+       "cell": "E127",
+       "type": "s"
+      },
+      "用户机主信息": {
+       "value": "沈海辰",
+       "cell": "F127",
+       "type": "s"
+      },
+      "对方机主信息": {
+       "value": "赵南星",
+       "cell": "G127",
+       "type": "s"
+      },
+      "业务类型": {
+       "value": "通话",
+       "cell": "H127",
+       "type": "s"
+      },
+      "用户号码归属地": {
+       "value": null,
+       "cell": "I127",
+       "type": "n"
+      },
+      "对方号码归属地": {
+       "value": "福建福州市",
+       "cell": "J127",
+       "type": "s"
+      },
+      "用户通话地": {
+       "value": "福建福州市",
+       "cell": "K127",
+       "type": "s"
+      },
+      "用户lac": {
+       "value": "9536",
+       "cell": "L127",
+       "type": "s"
+      },
+      "用户基站": {
+       "value": "28136",
+       "cell": "M127",
+       "type": "s"
+      },
+      "用户imei": {
+       "value": "448027621001111",
+       "cell": "N127",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 19:54:22",
+     "from_id": "13696801256",
+     "to_id": "13696801278",
+     "from_name": "赵南星",
+     "to_name": "沈海辰",
+     "direction": "被叫",
+     "amount": null,
+     "currency": "",
+     "duration": 56
+    },
+    {
+     "file": "赵南星(AAA).xlsx",
+     "path": "测试数据/话单数据/赵南星(AAA).xlsx",
+     "sha256": "9205cecc5e87801d402b3bc32cc2369396e41a5b3177468f461335db54339cec",
+     "sheet": "Sheet1",
+     "row": 12,
+     "raw": {
+      "用户号码": {
+       "value": "13696801256",
+       "cell": "A12",
+       "type": "s"
+      },
+      "对方机主信息": {
+       "value": "沈海辰",
+       "cell": "B12",
+       "type": "s"
+      },
+      "对方号码": {
+       "value": 13696801278,
+       "cell": "C12",
+       "type": "n"
+      },
+      "通话时间": {
+       "value": "2016-02-20 19:54:22 星期三",
+       "cell": "D12",
+       "type": "s"
+      },
+      "呼叫类型": {
+       "value": "主叫",
+       "cell": "E12",
+       "type": "s"
+      },
+      "通话时长": {
+       "value": "56秒",
+       "cell": "F12",
+       "type": "s"
+      },
+      "用户机主信息": {
+       "value": "赵南星",
+       "cell": "G12",
+       "type": "s"
+      },
+      "业务类型": {
+       "value": "通话",
+       "cell": "H12",
+       "type": "s"
+      },
+      "用户号码归属地": {
+       "value": "福建福州市",
+       "cell": "I12",
+       "type": "s"
+      },
+      "对方号码归属地": {
+       "value": "福建福州市",
+       "cell": "J12",
+       "type": "s"
+      },
+      "用户通话地": {
+       "value": "福建福州市",
+       "cell": "K12",
+       "type": "s"
+      },
+      "用户lac": {
+       "value": "24607",
+       "cell": "L12",
+       "type": "s"
+      },
+      "用户基站": {
+       "value": "49593",
+       "cell": "M12",
+       "type": "s"
+      },
+      "用户imei": {
+       "value": "448027621001111",
+       "cell": "N12",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 19:54:22",
+     "from_id": "13696801256",
+     "to_id": "13696801278",
+     "from_name": "赵南星",
+     "to_name": "沈海辰",
+     "direction": "主叫",
+     "amount": null,
+     "currency": "",
+     "duration": 56
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "kind": "calls",
+   "from": "李三才",
+   "to": "沈海辰",
+   "from_id": "13859074981",
+   "to_id": "13696801278",
+   "time": "2016-02-20 19:58:22",
+   "end_time": "2016-02-20 19:58:22",
+   "amount": null,
+   "currency": "",
+   "duration": 56,
+   "issues": [
+    "时长冲突"
+   ],
+   "status": "时长冲突",
+   "sources": [
+    {
+     "file": "沈海辰(AA).xlsx",
+     "path": "测试数据/话单数据/沈海辰(AA).xlsx",
+     "sha256": "63c0631917687cf6487e0f69035f312a54a69a44d3941d35d2ed088ca9f1e744",
+     "sheet": "Sheet1",
+     "row": 128,
+     "raw": {
+      "用户号码": {
+       "value": "13696801278",
+       "cell": "A128",
+       "type": "s"
+      },
+      "对方号码": {
+       "value": 13859074981,
+       "cell": "B128",
+       "type": "n"
+      },
+      "通话时间": {
+       "value": "2016-02-20 19:58:22 星期三",
+       "cell": "C128",
+       "type": "s"
+      },
+      "呼叫类型": {
+       "value": "被叫",
+       "cell": "D128",
+       "type": "s"
+      },
+      "通话时长": {
+       "value": "56秒",
+       "cell": "E128",
+       "type": "s"
+      },
+      "用户机主信息": {
+       "value": "沈海辰",
+       "cell": "F128",
+       "type": "s"
+      },
+      "对方机主信息": {
+       "value": "李三才",
+       "cell": "G128",
+       "type": "s"
+      },
+      "业务类型": {
+       "value": "通话",
+       "cell": "H128",
+       "type": "s"
+      },
+      "用户号码归属地": {
+       "value": null,
+       "cell": "I128",
+       "type": "n"
+      },
+      "对方号码归属地": {
+       "value": "福建福州市",
+       "cell": "J128",
+       "type": "s"
+      },
+      "用户通话地": {
+       "value": "福建福州市",
+       "cell": "K128",
+       "type": "s"
+      },
+      "用户lac": {
+       "value": "9247",
+       "cell": "L128",
+       "type": "s"
+      },
+      "用户基站": {
+       "value": "36281",
+       "cell": "M128",
+       "type": "s"
+      },
+      "用户imei": {
+       "value": "448027621001111",
+       "cell": "N128",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 19:58:22",
+     "from_id": "13859074981",
+     "to_id": "13696801278",
+     "from_name": "李三才",
+     "to_name": "沈海辰",
+     "direction": "被叫",
+     "amount": null,
+     "currency": "",
+     "duration": 56
+    },
+    {
+     "file": "李三才(AAA2).xlsx",
+     "path": "测试数据/话单数据/李三才(AAA2).xlsx",
+     "sha256": "e004def0cce8abf792b7c7287472db04050d1fb00f12cd7a1a0a4ebca8d48f8d",
+     "sheet": "Sheet1",
+     "row": 3,
+     "raw": {
+      "序号": {
+       "value": "2",
+       "cell": "A3",
+       "type": "s"
+      },
+      "用户号码": {
+       "value": 13859074981,
+       "cell": "B3",
+       "type": "n"
+      },
+      "对方号码": {
+       "value": 13696801278,
+       "cell": "C3",
+       "type": "n"
+      },
+      "通话时间": {
+       "value": "2016-02-20 19:58:22",
+       "cell": "D3",
+       "type": "d"
+      },
+      "呼叫类型": {
+       "value": "主叫",
+       "cell": "E3",
+       "type": "s"
+      },
+      "通话时长": {
+       "value": "43秒",
+       "cell": "F3",
+       "type": "s"
+      },
+      "用户机主信息": {
+       "value": "李三才",
+       "cell": "G3",
+       "type": "s"
+      },
+      "对方机主信息": {
+       "value": "沈海辰",
+       "cell": "H3",
+       "type": "s"
+      },
+      "业务类型": {
+       "value": "通话",
+       "cell": "I3",
+       "type": "s"
+      },
+      "用户号码归属地": {
+       "value": "福建福州市",
+       "cell": "J3",
+       "type": "s"
+      },
+      "对方号码归属地": {
+       "value": "福建福州市",
+       "cell": "K3",
+       "type": "s"
+      },
+      "用户通话地": {
+       "value": "福建福州市",
+       "cell": "L3",
+       "type": "s"
+      },
+      "用户lac": {
+       "value": 3616085,
+       "cell": "M3",
+       "type": "n"
+      },
+      "用户基站": {
+       "value": 20811,
+       "cell": "N3",
+       "type": "n"
+      },
+      "用户imei": {
+       "value": "448902400231010",
+       "cell": "O3",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 19:58:22",
+     "from_id": "13859074981",
+     "to_id": "13696801278",
+     "from_name": "李三才",
+     "to_name": "沈海辰",
+     "direction": "主叫",
+     "amount": null,
+     "currency": "",
+     "duration": 43
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "kind": "calls",
+   "from": "周兰",
+   "to": "沈海辰",
+   "from_id": "13859077243",
+   "to_id": "13696801278",
+   "time": "2016-02-20 20:45:26",
+   "end_time": "2016-02-20 20:45:26",
+   "amount": null,
+   "currency": "",
+   "duration": 150,
+   "issues": [],
+   "status": "双边一致 · 匹配预览",
+   "sources": [
+    {
+     "file": "沈海辰(AA).xlsx",
+     "path": "测试数据/话单数据/沈海辰(AA).xlsx",
+     "sha256": "63c0631917687cf6487e0f69035f312a54a69a44d3941d35d2ed088ca9f1e744",
+     "sheet": "Sheet1",
+     "row": 129,
+     "raw": {
+      "用户号码": {
+       "value": "13696801278",
+       "cell": "A129",
+       "type": "s"
+      },
+      "对方号码": {
+       "value": 13859077243,
+       "cell": "B129",
+       "type": "n"
+      },
+      "通话时间": {
+       "value": "2016-02-20 20:45:26 ",
+       "cell": "C129",
+       "type": "s"
+      },
+      "呼叫类型": {
+       "value": "被叫",
+       "cell": "D129",
+       "type": "s"
+      },
+      "通话时长": {
+       "value": "2分30秒",
+       "cell": "E129",
+       "type": "s"
+      },
+      "用户机主信息": {
+       "value": "沈海辰",
+       "cell": "F129",
+       "type": "s"
+      },
+      "对方机主信息": {
+       "value": "周兰",
+       "cell": "G129",
+       "type": "s"
+      },
+      "业务类型": {
+       "value": "通话",
+       "cell": "H129",
+       "type": "s"
+      },
+      "用户号码归属地": {
+       "value": null,
+       "cell": "I129",
+       "type": "n"
+      },
+      "对方号码归属地": {
+       "value": "福建福州市",
+       "cell": "J129",
+       "type": "s"
+      },
+      "用户通话地": {
+       "value": "福建福州市",
+       "cell": "K129",
+       "type": "s"
+      },
+      "用户lac": {
+       "value": "9536",
+       "cell": "L129",
+       "type": "s"
+      },
+      "用户基站": {
+       "value": "24636",
+       "cell": "M129",
+       "type": "s"
+      },
+      "用户imei": {
+       "value": "448027621001111",
+       "cell": "N129",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 20:45:26",
+     "from_id": "13859077243",
+     "to_id": "13696801278",
+     "from_name": "周兰",
+     "to_name": "沈海辰",
+     "direction": "被叫",
+     "amount": null,
+     "currency": "",
+     "duration": 150
+    },
+    {
+     "file": "周兰（AAA1）.xlsx",
+     "path": "测试数据/话单数据/周兰（AAA1）.xlsx",
+     "sha256": "0ded3a26575d66450f6741bd663917a57b5c16f34aa7371b07070ca3f716c3d0",
+     "sheet": "Sheet1",
+     "row": 3,
+     "raw": {
+      "序号": {
+       "value": "2",
+       "cell": "A3",
+       "type": "s"
+      },
+      "用户号码": {
+       "value": 13859077243,
+       "cell": "B3",
+       "type": "n"
+      },
+      "对方号码": {
+       "value": 13696801278,
+       "cell": "C3",
+       "type": "n"
+      },
+      "通话时间": {
+       "value": "2016-02-20 20:45:26 ",
+       "cell": "D3",
+       "type": "s"
+      },
+      "呼叫类型": {
+       "value": "主叫",
+       "cell": "E3",
+       "type": "s"
+      },
+      "通话时长": {
+       "value": "2分30秒",
+       "cell": "F3",
+       "type": "s"
+      },
+      "用户机主信息": {
+       "value": "周兰",
+       "cell": "G3",
+       "type": "s"
+      },
+      "对方机主信息": {
+       "value": "沈海辰",
+       "cell": "H3",
+       "type": "s"
+      },
+      "业务类型": {
+       "value": "通话",
+       "cell": "I3",
+       "type": "s"
+      },
+      "用户号码归属地": {
+       "value": "福建福州市",
+       "cell": "J3",
+       "type": "s"
+      },
+      "对方号码归属地": {
+       "value": "福建福州市",
+       "cell": "K3",
+       "type": "s"
+      },
+      "用户通话地": {
+       "value": "福建福州市",
+       "cell": "L3",
+       "type": "s"
+      },
+      "用户lac": {
+       "value": "22945",
+       "cell": "M3",
+       "type": "s"
+      },
+      "用户基站": {
+       "value": "9372",
+       "cell": "N3",
+       "type": "s"
+      },
+      "用户imei": {
+       "value": "448902400231010",
+       "cell": "O3",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 20:45:26",
+     "from_id": "13859077243",
+     "to_id": "13696801278",
+     "from_name": "周兰",
+     "to_name": "沈海辰",
+     "direction": "主叫",
+     "amount": null,
+     "currency": "",
+     "duration": 150
+    }
+   ]
+  },
+  {
+   "id": "f0",
+   "kind": "funds",
+   "from": "ATM存入事件",
+   "to": "沈海辰",
+   "from_id": "cash:f0",
+   "to_id": "6217001820109180000",
+   "time": "2016-02-20 20:17:21",
+   "end_time": "2016-02-20 20:17:21",
+   "amount": "4050000",
+   "currency": "CNY",
+   "duration": null,
+   "issues": [],
+   "status": "对手未知 · 单边记录",
+   "sources": [
+    {
+     "file": "沈海辰（AA）.xlsx",
+     "path": "测试数据/账单数据/沈海辰（AA）.xlsx",
+     "sha256": "a2b7020862f8c0d928491199eb7b063932d18df508be8bcb49da34decde8d236",
+     "sheet": "Sheet1",
+     "row": 5,
+     "raw": {
+      "交易时间": {
+       "value": "2016-02-20 20:17:21 星期六",
+       "cell": "A5",
+       "type": "s"
+      },
+      "存取类型": {
+       "value": "转入",
+       "cell": "B5",
+       "type": "s"
+      },
+      "对方卡号": {
+       "value": null,
+       "cell": "C5",
+       "type": "n"
+      },
+      "交易金额": {
+       "value": 4050000,
+       "cell": "D5",
+       "type": "n"
+      },
+      "本人卡号": {
+       "value": "6217001820109180000",
+       "cell": "E5",
+       "type": "s"
+      },
+      "交易方式": {
+       "value": "ATM存款",
+       "cell": "F5",
+       "type": "s"
+      },
+      "交易地点": {
+       "value": "闽:建行福州省分行营运管理部",
+       "cell": "G5",
+       "type": "s"
+      },
+      "对方归属组": {
+       "value": null,
+       "cell": "H5",
+       "type": "n"
+      },
+      "对方卡号归属行": {
+       "value": null,
+       "cell": "I5",
+       "type": "n"
+      },
+      "本人卡号归属行": {
+       "value": "中国建设银行(福州市)",
+       "cell": "J5",
+       "type": "s"
+      },
+      "交易地区代码": {
+       "value": "430083538",
+       "cell": "K5",
+       "type": "s"
+      },
+      "对方户主信息": {
+       "value": null,
+       "cell": "L5",
+       "type": "n"
+      },
+      "本人户主信息": {
+       "value": null,
+       "cell": "M5",
+       "type": "n"
+      },
+      "币种": {
+       "value": "CNY",
+       "cell": "N5",
+       "type": "s"
+      },
+      "摘要": {
+       "value": null,
+       "cell": "O5",
+       "type": "n"
+      },
+      "交易流水号": {
+       "value": "4300835380P0PXMYU1Q",
+       "cell": "P5",
+       "type": "s"
+      },
+      "交易渠道": {
+       "value": "0124001430749000002",
+       "cell": "Q5",
+       "type": "s"
+      },
+      "柜员号": {
+       "value": null,
+       "cell": "R5",
+       "type": "n"
+      }
+     },
+     "time": "2016-02-20 20:17:21",
+     "from_id": "cash:f0",
+     "to_id": "6217001820109180000",
+     "from_name": "ATM存入事件",
+     "to_name": "沈海辰",
+     "direction": "转入",
+     "amount": "4050000",
+     "currency": "CNY",
+     "duration": null
+    }
+   ]
+  },
+  {
+   "id": "f1",
+   "kind": "funds",
+   "from": "沈海辰",
+   "to": "杨晴",
+   "from_id": "6217001820109180000",
+   "to_id": "6217001820103140000",
+   "time": "2016-02-20 20:18:21",
+   "end_time": "2016-02-20 20:18:21",
+   "amount": "4020000",
+   "currency": "CNY",
+   "duration": null,
+   "issues": [],
+   "status": "双边一致 · 匹配预览",
+   "sources": [
+    {
+     "file": "沈海辰（AA）.xlsx",
+     "path": "测试数据/账单数据/沈海辰（AA）.xlsx",
+     "sha256": "a2b7020862f8c0d928491199eb7b063932d18df508be8bcb49da34decde8d236",
+     "sheet": "Sheet1",
+     "row": 6,
+     "raw": {
+      "交易时间": {
+       "value": "2016-02-20 20:18:21 星期六",
+       "cell": "A6",
+       "type": "s"
+      },
+      "存取类型": {
+       "value": "转出",
+       "cell": "B6",
+       "type": "s"
+      },
+      "对方卡号": {
+       "value": "6217001820103140000",
+       "cell": "C6",
+       "type": "s"
+      },
+      "交易金额": {
+       "value": 4020000,
+       "cell": "D6",
+       "type": "n"
+      },
+      "本人卡号": {
+       "value": "6217001820109180000",
+       "cell": "E6",
+       "type": "s"
+      },
+      "交易方式": {
+       "value": "跨行转出",
+       "cell": "F6",
+       "type": "s"
+      },
+      "交易地点": {
+       "value": "闽:建行福州省分行营运管理部",
+       "cell": "G6",
+       "type": "s"
+      },
+      "对方归属组": {
+       "value": null,
+       "cell": "H6",
+       "type": "n"
+      },
+      "对方卡号归属行": {
+       "value": null,
+       "cell": "I6",
+       "type": "n"
+      },
+      "本人卡号归属行": {
+       "value": "中国建设银行(福州市)",
+       "cell": "J6",
+       "type": "s"
+      },
+      "交易地区代码": {
+       "value": "430083538",
+       "cell": "K6",
+       "type": "s"
+      },
+      "对方户主信息": {
+       "value": "杨晴",
+       "cell": "L6",
+       "type": "s"
+      },
+      "本人户主信息": {
+       "value": "沈海辰",
+       "cell": "M6",
+       "type": "s"
+      },
+      "币种": {
+       "value": "CNY",
+       "cell": "N6",
+       "type": "s"
+      },
+      "摘要": {
+       "value": "跨行转出",
+       "cell": "O6",
+       "type": "s"
+      },
+      "交易流水号": {
+       "value": "4300835380P0PXMYU1M",
+       "cell": "P6",
+       "type": "s"
+      },
+      "交易渠道": {
+       "value": "0124001430749000002",
+       "cell": "Q6",
+       "type": "s"
+      },
+      "柜员号": {
+       "value": "99999999",
+       "cell": "R6",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 20:18:21",
+     "from_id": "6217001820109180000",
+     "to_id": "6217001820103140000",
+     "from_name": "沈海辰",
+     "to_name": "杨晴",
+     "direction": "转出",
+     "amount": "4020000",
+     "currency": "CNY",
+     "duration": null
+    },
+    {
+     "file": "杨晴（A）.xlsx",
+     "path": "测试数据/账单数据/杨晴（A）.xlsx",
+     "sha256": "bf0de7da6f053fb30520e8b969e3c4efec4d271fbb343ebe46620e4a60a5021b",
+     "sheet": "Sheet1",
+     "row": 12,
+     "raw": {
+      "交易时间": {
+       "value": "2016-02-20 20:18:21",
+       "cell": "A12",
+       "type": "d"
+      },
+      "存取类型": {
+       "value": "转入",
+       "cell": "B12",
+       "type": "s"
+      },
+      "对方卡号": {
+       "value": "6217001820109180000",
+       "cell": "C12",
+       "type": "s"
+      },
+      "交易金额": {
+       "value": 4020000,
+       "cell": "D12",
+       "type": "n"
+      },
+      "账户余额": {
+       "value": null,
+       "cell": "E12",
+       "type": "n"
+      },
+      "本人卡号": {
+       "value": "6217001820103140000",
+       "cell": "F12",
+       "type": "s"
+      },
+      "交易方式": {
+       "value": "转帐存入",
+       "cell": "G12",
+       "type": "s"
+      },
+      "交易地点": {
+       "value": "闽:建行福州营运管理部",
+       "cell": "H12",
+       "type": "s"
+      },
+      "对方归属组": {
+       "value": null,
+       "cell": "I12",
+       "type": "n"
+      },
+      "对方卡号归属行": {
+       "value": "中国工商银行(唐山市)",
+       "cell": "J12",
+       "type": "s"
+      },
+      "本人卡号归属行": {
+       "value": null,
+       "cell": "K12",
+       "type": "n"
+      },
+      "交易地区代码": {
+       "value": 430083538,
+       "cell": "L12",
+       "type": "n"
+      },
+      "对方户主信息": {
+       "value": "沈海辰",
+       "cell": "M12",
+       "type": "s"
+      },
+      "本人户主信息": {
+       "value": "杨晴",
+       "cell": "N12",
+       "type": "s"
+      },
+      "币种": {
+       "value": "CNY",
+       "cell": "O12",
+       "type": "s"
+      },
+      "摘要": {
+       "value": "转帐存入",
+       "cell": "P12",
+       "type": "s"
+      },
+      "交易流水号": {
+       "value": "4300835383K5BDGOX01",
+       "cell": "Q12",
+       "type": "s"
+      },
+      "交易渠道": {
+       "value": "J02J02000001",
+       "cell": "R12",
+       "type": "s"
+      },
+      "柜员号": {
+       "value": "J02W02000001",
+       "cell": "S12",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 20:18:21",
+     "from_id": "6217001820109180000",
+     "to_id": "6217001820103140000",
+     "from_name": "沈海辰",
+     "to_name": "杨晴",
+     "direction": "转入",
+     "amount": "4020000",
+     "currency": "CNY",
+     "duration": null
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "kind": "funds",
+   "from": "杨晴",
+   "to": "施路",
+   "from_id": "6217001820103140000",
+   "to_id": "6222801820031050000",
+   "time": "2016-02-20 23:18:21",
+   "end_time": "2016-02-20 23:18:21",
+   "amount": "4000000",
+   "currency": "CNY",
+   "duration": null,
+   "issues": [],
+   "status": "双边一致 · 匹配预览",
+   "sources": [
+    {
+     "file": "杨晴（A）.xlsx",
+     "path": "测试数据/账单数据/杨晴（A）.xlsx",
+     "sha256": "bf0de7da6f053fb30520e8b969e3c4efec4d271fbb343ebe46620e4a60a5021b",
+     "sheet": "Sheet1",
+     "row": 13,
+     "raw": {
+      "交易时间": {
+       "value": "2016-02-20 23:18:21",
+       "cell": "A13",
+       "type": "d"
+      },
+      "存取类型": {
+       "value": "转出",
+       "cell": "B13",
+       "type": "s"
+      },
+      "对方卡号": {
+       "value": "6222801820031050000",
+       "cell": "C13",
+       "type": "s"
+      },
+      "交易金额": {
+       "value": 4000000,
+       "cell": "D13",
+       "type": "n"
+      },
+      "账户余额": {
+       "value": null,
+       "cell": "E13",
+       "type": "n"
+      },
+      "本人卡号": {
+       "value": "6217001820103140000",
+       "cell": "F13",
+       "type": "s"
+      },
+      "交易方式": {
+       "value": "跨行转出",
+       "cell": "G13",
+       "type": "s"
+      },
+      "交易地点": {
+       "value": "闽:建行福州营运管理部",
+       "cell": "H13",
+       "type": "s"
+      },
+      "对方归属组": {
+       "value": null,
+       "cell": "I13",
+       "type": "n"
+      },
+      "对方卡号归属行": {
+       "value": "中国工商银行(唐山市)",
+       "cell": "J13",
+       "type": "s"
+      },
+      "本人卡号归属行": {
+       "value": null,
+       "cell": "K13",
+       "type": "n"
+      },
+      "交易地区代码": {
+       "value": "430083538",
+       "cell": "L13",
+       "type": "s"
+      },
+      "对方户主信息": {
+       "value": "施路",
+       "cell": "M13",
+       "type": "s"
+      },
+      "本人户主信息": {
+       "value": "杨晴",
+       "cell": "N13",
+       "type": "s"
+      },
+      "币种": {
+       "value": "CNY",
+       "cell": "O13",
+       "type": "s"
+      },
+      "摘要": {
+       "value": "跨行转出",
+       "cell": "P13",
+       "type": "s"
+      },
+      "交易流水号": {
+       "value": "4300835383K5BDGOX06",
+       "cell": "Q13",
+       "type": "s"
+      },
+      "交易渠道": {
+       "value": "J02J02000001",
+       "cell": "R13",
+       "type": "s"
+      },
+      "柜员号": {
+       "value": "J02W02000001",
+       "cell": "S13",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 23:18:21",
+     "from_id": "6217001820103140000",
+     "to_id": "6222801820031050000",
+     "from_name": "杨晴",
+     "to_name": "施路",
+     "direction": "转出",
+     "amount": "4000000",
+     "currency": "CNY",
+     "duration": null
+    },
+    {
+     "file": "施璐(B).xlsx",
+     "path": "测试数据/账单数据/施璐(B).xlsx",
+     "sha256": "d97cc467df01b2cf8345411fc158433333bbe90d340b35033fa871ac22b3c003",
+     "sheet": "Sheet1",
+     "row": 12,
+     "raw": {
+      "交易时间": {
+       "value": "2016-02-20 23:18:21",
+       "cell": "A12",
+       "type": "d"
+      },
+      "存取类型": {
+       "value": "转入",
+       "cell": "B12",
+       "type": "s"
+      },
+      "对方卡号": {
+       "value": "6217001820103140000",
+       "cell": "C12",
+       "type": "s"
+      },
+      "交易金额": {
+       "value": 4000000,
+       "cell": "D12",
+       "type": "n"
+      },
+      "账户余额": {
+       "value": null,
+       "cell": "E12",
+       "type": "n"
+      },
+      "本人卡号": {
+       "value": "6222801820031050000",
+       "cell": "F12",
+       "type": "s"
+      },
+      "对方户主信息": {
+       "value": "杨晴",
+       "cell": "G12",
+       "type": "s"
+      },
+      "本人户主信息": {
+       "value": "施路",
+       "cell": "H12",
+       "type": "s"
+      },
+      "交易方式": {
+       "value": "转账存入",
+       "cell": "I12",
+       "type": "s"
+      },
+      "交易地点": {
+       "value": null,
+       "cell": "J12",
+       "type": "n"
+      },
+      "对方卡号归属行": {
+       "value": null,
+       "cell": "K12",
+       "type": "n"
+      },
+      "本人卡号归属行": {
+       "value": null,
+       "cell": "L12",
+       "type": "n"
+      },
+      "交易地区代码": {
+       "value": null,
+       "cell": "M12",
+       "type": "n"
+      },
+      "币种": {
+       "value": "CNY",
+       "cell": "N12",
+       "type": "s"
+      },
+      "摘要": {
+       "value": "转帐存入",
+       "cell": "O12",
+       "type": "s"
+      },
+      "交易流水号": {
+       "value": "430083538KC90001723",
+       "cell": "P12",
+       "type": "s"
+      },
+      "交易渠道": {
+       "value": "网银柜员",
+       "cell": "Q12",
+       "type": "s"
+      },
+      "柜员号": {
+       "value": "430083538KC10",
+       "cell": "R12",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 23:18:21",
+     "from_id": "6217001820103140000",
+     "to_id": "6222801820031050000",
+     "from_name": "杨晴",
+     "to_name": "施路",
+     "direction": "转入",
+     "amount": "4000000",
+     "currency": "CNY",
+     "duration": null
+    }
+   ]
+  },
+  {
+   "id": "f3",
+   "kind": "funds",
+   "from": "施路",
+   "to": "杨木木",
+   "from_id": "6222801820031050000",
+   "to_id": "6227001820030060000",
+   "time": "2016-02-20 23:19:21",
+   "end_time": "2016-02-20 23:20:21",
+   "amount": "4000000",
+   "currency": "CNY",
+   "duration": null,
+   "issues": [
+    "双方时间不同",
+    "币种缺失"
+   ],
+   "status": "双方时间不同 / 币种缺失",
+   "sources": [
+    {
+     "file": "施璐(B).xlsx",
+     "path": "测试数据/账单数据/施璐(B).xlsx",
+     "sha256": "d97cc467df01b2cf8345411fc158433333bbe90d340b35033fa871ac22b3c003",
+     "sheet": "Sheet1",
+     "row": 13,
+     "raw": {
+      "交易时间": {
+       "value": "2016-02-20 23:19:21",
+       "cell": "A13",
+       "type": "d"
+      },
+      "存取类型": {
+       "value": "转出",
+       "cell": "B13",
+       "type": "s"
+      },
+      "对方卡号": {
+       "value": "6227001820030060000",
+       "cell": "C13",
+       "type": "s"
+      },
+      "交易金额": {
+       "value": 4000000,
+       "cell": "D13",
+       "type": "n"
+      },
+      "账户余额": {
+       "value": null,
+       "cell": "E13",
+       "type": "n"
+      },
+      "本人卡号": {
+       "value": "6222801820031050000",
+       "cell": "F13",
+       "type": "s"
+      },
+      "对方户主信息": {
+       "value": "杨木木",
+       "cell": "G13",
+       "type": "s"
+      },
+      "本人户主信息": {
+       "value": "施路",
+       "cell": "H13",
+       "type": "s"
+      },
+      "交易方式": {
+       "value": "跨行转出",
+       "cell": "I13",
+       "type": "s"
+      },
+      "交易地点": {
+       "value": null,
+       "cell": "J13",
+       "type": "n"
+      },
+      "对方卡号归属行": {
+       "value": null,
+       "cell": "K13",
+       "type": "n"
+      },
+      "本人卡号归属行": {
+       "value": null,
+       "cell": "L13",
+       "type": "n"
+      },
+      "交易地区代码": {
+       "value": null,
+       "cell": "M13",
+       "type": "n"
+      },
+      "币种": {
+       "value": "CNY",
+       "cell": "N13",
+       "type": "s"
+      },
+      "摘要": {
+       "value": "跨行转出",
+       "cell": "O13",
+       "type": "s"
+      },
+      "交易流水号": {
+       "value": "430083538KC90001746",
+       "cell": "P13",
+       "type": "s"
+      },
+      "交易渠道": {
+       "value": "网银柜员",
+       "cell": "Q13",
+       "type": "s"
+      },
+      "柜员号": {
+       "value": "430083538KC16",
+       "cell": "R13",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 23:19:21",
+     "from_id": "6222801820031050000",
+     "to_id": "6227001820030060000",
+     "from_name": "施路",
+     "to_name": "杨木木",
+     "direction": "转出",
+     "amount": "4000000",
+     "currency": "CNY",
+     "duration": null
+    },
+    {
+     "file": "杨木木（BB）.xlsx",
+     "path": "测试数据/账单数据/杨木木（BB）.xlsx",
+     "sha256": "8bfa530025b13541be3880f10258220cb508f5a27718c2f92fc2a04bf8b51715",
+     "sheet": "Sheet1",
+     "row": 5,
+     "raw": {
+      "交易时间": {
+       "value": "2016-02-20 23:20:21",
+       "cell": "A5",
+       "type": "d"
+      },
+      "存取类型": {
+       "value": "转入",
+       "cell": "B5",
+       "type": "s"
+      },
+      "对方卡号": {
+       "value": "6222801820031050000",
+       "cell": "C5",
+       "type": "s"
+      },
+      "交易金额": {
+       "value": 4000000,
+       "cell": "D5",
+       "type": "n"
+      },
+      "账户余额": {
+       "value": null,
+       "cell": "E5",
+       "type": "n"
+      },
+      "本人卡号": {
+       "value": "6227001820030060000",
+       "cell": "F5",
+       "type": "s"
+      },
+      "交易方式": {
+       "value": "转帐存入",
+       "cell": "G5",
+       "type": "s"
+      },
+      "交易地点": {
+       "value": "闽:建行福州营运管理部",
+       "cell": "H5",
+       "type": "s"
+      },
+      "对方卡号归属行": {
+       "value": null,
+       "cell": "I5",
+       "type": "n"
+      },
+      "本人卡号归属行": {
+       "value": "中国建设银行(福州市)",
+       "cell": "J5",
+       "type": "s"
+      },
+      "交易地区代码": {
+       "value": 460083538,
+       "cell": "K5",
+       "type": "n"
+      },
+      "对方户主信息": {
+       "value": "施路",
+       "cell": "L5",
+       "type": "s"
+      },
+      "本人户主信息": {
+       "value": "杨木木",
+       "cell": "M5",
+       "type": "s"
+      },
+      "币种": {
+       "value": null,
+       "cell": "N5",
+       "type": "n"
+      },
+      "摘要": {
+       "value": "转帐存入",
+       "cell": "O5",
+       "type": "s"
+      },
+      "交易流水号": {
+       "value": "4300835389XCAHBUKJQ",
+       "cell": "P5",
+       "type": "s"
+      },
+      "交易渠道": {
+       "value": "J02J02000001",
+       "cell": "Q5",
+       "type": "s"
+      },
+      "柜员号": {
+       "value": "J02J02000001",
+       "cell": "R5",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 23:20:21",
+     "from_id": "6222801820031050000",
+     "to_id": "6227001820030060000",
+     "from_name": "施路",
+     "to_name": "杨木木",
+     "direction": "转入",
+     "amount": "4000000",
+     "currency": "",
+     "duration": null
+    }
+   ]
+  },
+  {
+   "id": "f4",
+   "kind": "funds",
+   "from": "杨木木",
+   "to": "朱离",
+   "from_id": "6227001820030060000",
+   "to_id": "6217001820108770000",
+   "time": "2016-02-20 23:21:21",
+   "end_time": "2016-02-20 23:21:21",
+   "amount": "2000000",
+   "currency": "CNY",
+   "duration": null,
+   "issues": [
+    "币种缺失"
+   ],
+   "status": "币种缺失",
+   "sources": [
+    {
+     "file": "朱离(BB1).xlsx",
+     "path": "测试数据/账单数据/朱离(BB1).xlsx",
+     "sha256": "4e05993007d1423dfb8fcce42c9af28325f9dcbced6957e01a5bd0e812e55888",
+     "sheet": "Sheet1",
+     "row": 6,
+     "raw": {
+      "交易时间": {
+       "value": "2016-02-20 23:21:21",
+       "cell": "A6",
+       "type": "d"
+      },
+      "存取类型": {
+       "value": "转入",
+       "cell": "B6",
+       "type": "s"
+      },
+      "对方卡号": {
+       "value": "6227001820030060000",
+       "cell": "C6",
+       "type": "s"
+      },
+      "交易金额": {
+       "value": "2000000",
+       "cell": "D6",
+       "type": "s"
+      },
+      "账户余额": {
+       "value": "500005.78",
+       "cell": "E6",
+       "type": "s"
+      },
+      "本人卡号": {
+       "value": "6217001820108770000",
+       "cell": "F6",
+       "type": "s"
+      },
+      "交易方式": {
+       "value": "转账存入",
+       "cell": "G6",
+       "type": "s"
+      },
+      "交易地点": {
+       "value": "浙:建行杭州西湖支行营业部",
+       "cell": "H6",
+       "type": "s"
+      },
+      "对方归属组": {
+       "value": null,
+       "cell": "I6",
+       "type": "n"
+      },
+      "对方卡号归属行": {
+       "value": null,
+       "cell": "J6",
+       "type": "n"
+      },
+      "本人卡号归属行": {
+       "value": "中国建设银行(福州市)",
+       "cell": "K6",
+       "type": "s"
+      },
+      "交易地区代码": {
+       "value": "330619635",
+       "cell": "L6",
+       "type": "s"
+      },
+      "对方户主信息": {
+       "value": "杨木木",
+       "cell": "M6",
+       "type": "s"
+      },
+      "本人户主信息": {
+       "value": "朱离",
+       "cell": "N6",
+       "type": "s"
+      },
+      "币种": {
+       "value": "CNY",
+       "cell": "O6",
+       "type": "s"
+      },
+      "摘要": {
+       "value": "转账存入",
+       "cell": "P6",
+       "type": "s"
+      },
+      "交易流水号": {
+       "value": "33061963516AP4VJ9R7",
+       "cell": "Q6",
+       "type": "s"
+      },
+      "交易渠道": {
+       "value": "000000000000000",
+       "cell": "R6",
+       "type": "s"
+      },
+      "柜员号": {
+       "value": "99999999",
+       "cell": "S6",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 23:21:21",
+     "from_id": "6227001820030060000",
+     "to_id": "6217001820108770000",
+     "from_name": "杨木木",
+     "to_name": "朱离",
+     "direction": "转入",
+     "amount": "2000000",
+     "currency": "CNY",
+     "duration": null
+    },
+    {
+     "file": "杨木木（BB）.xlsx",
+     "path": "测试数据/账单数据/杨木木（BB）.xlsx",
+     "sha256": "8bfa530025b13541be3880f10258220cb508f5a27718c2f92fc2a04bf8b51715",
+     "sheet": "Sheet1",
+     "row": 6,
+     "raw": {
+      "交易时间": {
+       "value": "2016-02-20 23:21:21",
+       "cell": "A6",
+       "type": "d"
+      },
+      "存取类型": {
+       "value": "转出",
+       "cell": "B6",
+       "type": "s"
+      },
+      "对方卡号": {
+       "value": "6217001820108770000",
+       "cell": "C6",
+       "type": "s"
+      },
+      "交易金额": {
+       "value": 2000000,
+       "cell": "D6",
+       "type": "n"
+      },
+      "账户余额": {
+       "value": null,
+       "cell": "E6",
+       "type": "n"
+      },
+      "本人卡号": {
+       "value": "6227001820030060000",
+       "cell": "F6",
+       "type": "s"
+      },
+      "交易方式": {
+       "value": "跨行转出",
+       "cell": "G6",
+       "type": "s"
+      },
+      "交易地点": {
+       "value": "闽:建行福州营运管理部",
+       "cell": "H6",
+       "type": "s"
+      },
+      "对方卡号归属行": {
+       "value": null,
+       "cell": "I6",
+       "type": "n"
+      },
+      "本人卡号归属行": {
+       "value": "中国建设银行(福州市)",
+       "cell": "J6",
+       "type": "s"
+      },
+      "交易地区代码": {
+       "value": 480083538,
+       "cell": "K6",
+       "type": "n"
+      },
+      "对方户主信息": {
+       "value": "朱离",
+       "cell": "L6",
+       "type": "s"
+      },
+      "本人户主信息": {
+       "value": "杨木木",
+       "cell": "M6",
+       "type": "s"
+      },
+      "币种": {
+       "value": null,
+       "cell": "N6",
+       "type": "n"
+      },
+      "摘要": {
+       "value": "跨行转出",
+       "cell": "O6",
+       "type": "s"
+      },
+      "交易流水号": {
+       "value": "4400835389XCAHBUKJQ",
+       "cell": "P6",
+       "type": "s"
+      },
+      "交易渠道": {
+       "value": "J02J02000002",
+       "cell": "Q6",
+       "type": "s"
+      },
+      "柜员号": {
+       "value": "J02J02000002",
+       "cell": "R6",
+       "type": "s"
+      }
+     },
+     "time": "2016-02-20 23:21:21",
+     "from_id": "6227001820030060000",
+     "to_id": "6217001820108770000",
+     "from_name": "杨木木",
+     "to_name": "朱离",
+     "direction": "转出",
+     "amount": "2000000",
+     "currency": "",
+     "duration": null
+    }
+   ]
+  }
+ ]
+}

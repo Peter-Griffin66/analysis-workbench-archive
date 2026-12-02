@@ -1,0 +1,182 @@
+{
+  "original": "setup_trial_FS-6600_3.1.03011.zip",
+  "bytes": 2304525855,
+  "sha256": "b2181ca6731d9b7c32d71ac061ce1f80a93078e5db5d6bab7e1c00aa3c0ac115",
+  "parts": [
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.001",
+      "bytes": 67108864,
+      "sha256": "85e0e34947d72f0e490920d778fad43814be9fed360c1a546fd893715e9170f7"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.002",
+      "bytes": 67108864,
+      "sha256": "bd58a50d717544cc34a5674a1887d0281283be5d6602bce35dac02da74d938ba"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.003",
+      "bytes": 67108864,
+      "sha256": "696f4973713226ce13b9b4cf76ca486eb4ffb51a3b49063d29002b7e16d25ea9"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.004",
+      "bytes": 67108864,
+      "sha256": "4a9eb8ca97c2f9f58e87932195913be5d5a46309ce27518a5c80ea412ca86bcb"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.005",
+      "bytes": 67108864,
+      "sha256": "5b0eb406b45d1cca8b480cb2a580a06a8d7c50ab918047b9a3eb8d124992ec8a"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.006",
+      "bytes": 67108864,
+      "sha256": "d6d1d20e817ea5aad675755105ed98c915dbfa964b825c7e3a50a563cfd9edd3"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.007",
+      "bytes": 67108864,
+      "sha256": "cfb2d82104eead6d7da8b490bc72bfe74e27a81762ea7a745baf224bd0c9a8f1"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.008",
+      "bytes": 67108864,
+      "sha256": "521eb199ab4b154585424b9f763dfb072d815f30f7799fcd448b18a090b17bab"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.009",
+      "bytes": 67108864,
+      "sha256": "4a6dbf7cb3e5d98f0fe3589fd5c07890d92f0ec78ea6159aa9414734eb8a63d1"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.010",
+      "bytes": 67108864,
+      "sha256": "7121cd78df7e80e983492a5b11503c2db13a6c33eb1cc527ba7ecc4a5968b310"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.011",
+      "bytes": 67108864,
+      "sha256": "1a20502a8989681eb0fbfc2069125d055a4b8c1c4f16ca043e78e79a85ba4c2a"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.012",
+      "bytes": 67108864,
+      "sha256": "41e21cfba28f40b15f04cf2ca4e9c10ea020b7332023e9e9176351908fcff293"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.013",
+      "bytes": 67108864,
+      "sha256": "491e0ce4755d40df923f51bb33ac8bcfbf93c89276d30fcf33c5a08de5bb4b04"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.014",
+      "bytes": 67108864,
+      "sha256": "4ffe76146eb56f04ba8a78956024fcf2689a37d0633c074c31acadc6c09906f7"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.015",
+      "bytes": 67108864,
+      "sha256": "658913ad38fe4708a2be989e9b89ed1e57a2b36f4d2a0333944eb2d96955eeb1"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.016",
+      "bytes": 67108864,
+      "sha256": "a10ff1f037ba5aeb225cbf5919c917929efbcc322a19fb91e45d046b18f964b8"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.017",
+      "bytes": 67108864,
+      "sha256": "c11ca8b939c659433938075766c1b4339d1c004727dc8d9571fe9e750cb1444e"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.018",
+      "bytes": 67108864,
+      "sha256": "7090d8c9ec02a5024a3bb925392dfa10fef75d8055447a4d55945041d2566bb8"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.019",
+      "bytes": 67108864,
+      "sha256": "f82d9d6c6e025a986ca450f8c58ac59baa97f55e837ef73e34a4317b084306f4"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.020",
+      "bytes": 67108864,
+      "sha256": "b72e2bd19403654e2455ade3acf90d760b2c21b74cf6accddb440cd631154530"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.021",
+      "bytes": 67108864,
+      "sha256": "aa06e6764113645649b1916d532038a7afc85cd4d8d6f6e7ac7d23f7e39b24c8"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.022",
+      "bytes": 67108864,
+      "sha256": "c5d189a78b601a66480eb7d2bcf1425f6d5fd0fd4190ba764584eed83c96e6c0"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.023",
+      "bytes": 67108864,
+      "sha256": "563b6939294dc60a7135e34512b333a3f09152568af8af1484b2b126971fea9a"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.024",
+      "bytes": 67108864,
+      "sha256": "52ee6efa0ce1d3282a97711c81876c3886beaac863f568742e6dc30ddb49b282"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.025",
+      "bytes": 67108864,
+      "sha256": "28b340c3bdaba8449a7db10327fef2a4e93bacb287c8a7d7d6dcdb1529505528"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.026",
+      "bytes": 67108864,
+      "sha256": "a37c22a7adc2bdf16d0157a1740074a729521a3dee09f9f471c1d37d53e6fd27"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.027",
+      "bytes": 67108864,
+      "sha256": "2a4593ca7fb495bcd3c999767ee7ea8c0db58569923c69bb6aa8078b9f453b16"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.028",
+      "bytes": 67108864,
+      "sha256": "4d7a9256b9344985e9faa08c38f285a4c238fe8c293c6926adb22d907a05b717"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.029",
+      "bytes": 67108864,
+      "sha256": "73894402d46e88502345f8095d0e76affa1dc69b9d28de13dda8d05e92a989f5"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.030",
+      "bytes": 67108864,
+      "sha256": "f047906762645f521c0fba4fe7ab59d6c2f3907291d83f8847ba34edf0167599"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.031",
+      "bytes": 67108864,
+      "sha256": "1871c87f2d1f6e21bec3fba80acfa03d4b1be13fb3ff7b011034a718b26ad52d"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.032",
+      "bytes": 67108864,
+      "sha256": "517fe978b243430e44be40c48ddd95bdd211dbd4073f93de79ff49c6b267a4fc"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.033",
+      "bytes": 67108864,
+      "sha256": "d6922917cfdfa5346ea10785a5fc99c583459324860804433de9f90766cfd8ae"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.034",
+      "bytes": 67108864,
+      "sha256": "769718031ed1b930ff649c09ee43f3f5ee4f3264806753b0e7a19b9929714d64"
+    },
+    {
+      "name": "setup_trial_FS-6600_3.1.03011.zip.035",
+      "bytes": 22824479,
+      "sha256": "ba7552239514b57e0e33e737cecb2d0b9e28bd71a36786d9295ddeb81259b904"
+    }
+  ]
+}
