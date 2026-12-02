@@ -50,7 +50,7 @@ def build():
         "启动数据可视化.cmd",
     ]:
         shutil.copy2(ROOT / name, destination / name)
-    for name in ["源代码", "测试数据", "示例输出", "第三方许可"]:
+    for name in ["源代码", "测试数据", "示例输出", "界面截图", "第三方许可"]:
         shutil.copytree(
             ROOT / name,
             destination / name,
