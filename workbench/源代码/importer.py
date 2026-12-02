@@ -412,3 +412,71 @@ def enrich_cached(records, templates=None):
         r.setdefault("issues", [])
         enrich(r, r["kind"], mapping, t.get("direction_rule", "column") if t else "column")
     return records
+
+
+TEMPLATE_RESOLVED = ("方向无法识别", "负金额待核")
+
+
+def cleaning_result(records):
+    """Full cleaning result for export: ``clean_batch`` on the original rows, then the confirmed
+    import-template rules, so the exported sheets match what the analysis pages use.
+
+    For rows whose direction comes from the amount sign, the sign becomes the direction, the amount
+    becomes positive and payer/payee are filled; both steps are written to the change log."""
+    groups = [
+        dict(
+            id=r["id"].replace(":", "-"),
+            kind=r["kind"],
+            sources=[
+                dict(
+                    file=r["file"],
+                    path=r["path"],
+                    sha256=r["sha256"],
+                    sheet=r["sheet"],
+                    row=r["row"],
+                    raw=alias_raw(r["raw"], r["kind"], guess_mapping(r["kind"], list(r["raw"]))),
+                )
+            ],
+        )
+        for r in records
+    ]
+    result = clean_batch(dict(groups=groups, files={r["path"]: r["sha256"] for r in records}))
+    by_src = {(r["path"], r["sheet"], r["row"]): r for r in records}
+    rule = "导入模板：无方向列，按金额符号确定方向（负数＝转出），金额记为绝对值"
+    for c in result["records"]:
+        src = by_src.get((c["path"], c["sheet"], c["row"]))
+        if not src or not any("金额符号" in n for n in src.get("notes", [])):
+            continue
+        own, peer = src.get("owner_id", ""), src.get("peer_id", "")
+        own_name, peer_name = src.get("own_name", ""), src.get("peer_name", "")
+        outgoing = src["direction"] == "out"
+        log = dict(record_id=c["id"], file=c["file"], sheet=c["sheet"], row=c["row"], rule=rule)
+        result["changes"].append(
+            dict(log, cell="", field="方向", before="（无方向列）", after=src["raw_direction"])
+        )
+        if c["amount"] != src["amount"]:
+            cell = c["raw"].get("交易金额", {}).get("cell", "")
+            result["changes"].append(
+                dict(log, cell=cell, field="交易金额", before=c["amount"], after=src["amount"])
+            )
+        c.update(
+            direction=src["raw_direction"],
+            amount=src["amount"],
+            from_id=own if outgoing else peer,
+            to_id=peer if outgoing else own,
+            from_name=own_name if outgoing else peer_name,
+            to_name=peer_name if outgoing else own_name,
+        )
+        c["issues"] = [i for i in c["issues"] if i not in TEMPLATE_RESOLVED]
+        result["issues"] = [
+            i for i in result["issues"] if not (i["record_id"] == c["id"] and i["issue"] in TEMPLATE_RESOLVED)
+        ]
+        c["status"] = "待核对" if c["issues"] else "已规范化"
+    changed = {x["record_id"] for x in result["changes"]}
+    result["summary"].update(
+        changed_records=len(changed),
+        issue_records=sum(bool(c["issues"]) for c in result["records"]),
+        changes=len(result["changes"]),
+        issues=len(result["issues"]),
+    )
+    return result

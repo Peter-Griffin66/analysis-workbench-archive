@@ -612,7 +612,6 @@ class CleaningPage(Page):
         self.detail.show_html("".join(parts))
 
     def export(self):
-        from cleaning_model import clean_batch
         from cleaning_ui import ExportDialog
 
         recs = self.scoped
@@ -620,52 +619,7 @@ class CleaningPage(Page):
             return
         self.app.busy(True)
         try:
-            groups = [
-                dict(
-                    id=r["id"].replace(":", "-"),
-                    kind=r["kind"],
-                    sources=[
-                        dict(
-                            file=r["file"],
-                            path=r["path"],
-                            sha256=r["sha256"],
-                            sheet=r["sheet"],
-                            row=r["row"],
-                            raw=importer.alias_raw(
-                                r["raw"], r["kind"], importer.guess_mapping(r["kind"], list(r["raw"]))
-                            ),
-                        )
-                    ],
-                )
-                for r in recs
-            ]
-            result = clean_batch(dict(groups=groups, files={r["path"]: r["sha256"] for r in recs}))
-            by_src = {(r["path"], r["row"], r["sheet"]): r for r in recs}
-            for c in result["records"]:
-                src = by_src.get((c["path"], c["row"], c["sheet"]))
-                if src and src.get("notes"):
-                    c["issues"] = [i for i in c["issues"] if i not in ("方向无法识别", "负金额待核")]
-                    c["status"] = "已规范化（模板规则）" if not c["issues"] else c["status"]
-                    result["issues"] = [
-                        i
-                        for i in result["issues"]
-                        if not (i["record_id"] == c["id"] and i["issue"] in ("方向无法识别", "负金额待核"))
-                    ]
-                    result["changes"].append(
-                        dict(
-                            record_id=c["id"],
-                            file=c["file"],
-                            sheet=c["sheet"],
-                            row=c["row"],
-                            cell="",
-                            field="方向",
-                            before=c["direction"] or "（空）",
-                            after=src["raw_direction"],
-                            rule="导入模板：金额符号推定方向（负数＝转出）",
-                        )
-                    )
-            result["summary"]["issue_records"] = sum(bool(c["issues"]) for c in result["records"])
-            result["summary"]["issues"] = len(result["issues"])
+            result = importer.cleaning_result(recs)
         finally:
             self.app.busy(False)
         ExportDialog(result, self).exec()

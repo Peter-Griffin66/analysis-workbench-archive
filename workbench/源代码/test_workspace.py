@@ -105,6 +105,24 @@ class WorkspaceContract(unittest.TestCase):
         self.assertEqual(res["matrix"][("周兰", "拼多多平台")], len(res["rows"]))
         self.assertTrue(A.colocation(self.ws, 30))
 
+    def test_cleaning_export_applies_amount_sign_template(self):
+        result = importer.cleaning_result(self.ws.records)
+        self.assertEqual(len(result["records"]), 4226)
+        row = next(
+            c
+            for c in result["records"]
+            if c["file"] == "赵南星(AAA).xlsx" and c["kind"] == "funds" and c["row"] == 5
+        )
+        self.assertEqual(row["amount"], "4997.00")
+        self.assertEqual(row["direction"], "转出（按金额符号）")
+        self.assertEqual(row["from_id"], "6.21754643562343e+18")
+        self.assertNotIn("方向无法识别", row["issues"])
+        log = [c for c in result["changes"] if c["record_id"] == row["id"]]
+        self.assertIn(
+            ("交易金额", "-4997.00", "4997.00"), [(c["field"], c["before"], c["after"]) for c in log]
+        )
+        self.assertEqual(sum(i["issue"] == "方向无法识别" for i in result["issues"]), 4)
+
     def test_workspace_persists_in_sqlite(self):
         again = Workspace(self.ws.store.path)
         self.assertEqual(len(again.records), 4226)
