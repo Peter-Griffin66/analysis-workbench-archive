@@ -44,6 +44,7 @@ def build():
     for name in [
         "demo_data.json",
         "chart_data.json",
+        "导入模板.json",
         "使用说明.txt",
         "启动数据清洗.cmd",
         "启动数据可视化.cmd",

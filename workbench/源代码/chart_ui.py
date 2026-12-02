@@ -37,7 +37,7 @@ from chart_export import export_data
 
 HERE = APP_ROOT
 ANALYSES = [
-    ("trend", "趋势概览", "按月观察呼入呼出 / 收支变化"),
+    ("trend", "趋势概览", "按日 / 周 / 月观察呼入呼出、收支变化"),
     ("ranking", "主要往来对象", "比较对手与方向，保留长尾数据"),
     ("composition", "方向构成", "查看呼入呼出 / 收支所占比例"),
     ("heat", "时段规律", "星期 × 小时，寻找活跃时段"),
@@ -174,59 +174,41 @@ class ChartExportDialog(QDialog):
             QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.last.parent)))
 
 
-class ChartWindow(QMainWindow):
-    def __init__(self):
+class ChartPanel(QWidget):
+    """Chart workspace body. Embedded in the main window (driven by the global filter bar) or wrapped
+    by ``ChartWindow`` for the stand-alone ``--charts`` entry point."""
+
+    def __init__(self, records=None, embedded=False, on_raw=None):
         super().__init__()
-        self.setWindowTitle("通联资金分析工作台 · 数据可视化")
-        self.resize(1680, 980)
-        self.setMinimumSize(1250, 810)
         self.setStyleSheet(EXTRA)
+        self.embedded = embedded
+        self.on_raw = on_raw
         self.guard = True
         self.analysis = "trend"
         self.rows = []
         self.detail_rows = []
         self.selected_label = "全部来源记录"
-        path = HERE / "chart_data.json"
-        if not path.exists():
-            from prepare_charts import prepare
-
-            prepare()
-        self.data = load_data("chart_data.json")
-        self.records = self.data["records"]
         self.windows = []
-        root = QWidget()
-        self.setCentralWidget(root)
-        outer = QVBoxLayout(root)
-        outer.setContentsMargins(0, 0, 0, 0)
-        outer.setSpacing(0)
-        header = QWidget()
-        header.setObjectName("header")
-        header.setFixedHeight(60)
-        hl = QHBoxLayout(header)
-        hl.setContentsMargins(24, 0, 20, 0)
-        hl.addWidget(lbl("通联资金分析工作台", "brand"))
-        hl.addStretch()
-        hl.addWidget(btn("联合分析", self.open_joint))
-        hl.addWidget(btn("数据清洗", self.open_cleaning))
-        active = btn("数据可视化", lambda: None)
-        active.setCheckable(True)
-        active.setChecked(True)
-        hl.addWidget(active)
-        hl.addWidget(btn("保存页面截图", self.capture))
-        outer.addWidget(header)
-        body = QHBoxLayout()
+        if records is None:
+            path = HERE / "chart_data.json"
+            if not path.exists():
+                from prepare_charts import prepare
+
+                prepare()
+            self.data = load_data("chart_data.json")
+            records = self.data["records"]
+        self.records = records
+        body = QHBoxLayout(self)
         body.setContentsMargins(0, 0, 0, 0)
         body.setSpacing(0)
-        outer.addLayout(body, 1)
         side = QWidget()
         side.setObjectName("sidebar")
-        side.setFixedWidth(205)
+        side.setFixedWidth(180 if embedded else 205)
         sl = QVBoxLayout(side)
-        sl.setContentsMargins(15, 24, 15, 16)
-        sl.setSpacing(8)
-        sl.addWidget(lbl("VISUAL ANALYSIS", "overline"))
-        sl.addWidget(lbl("可视化分析目录"))
-        sl.addSpacing(16)
+        sl.setContentsMargins(12, 18, 12, 16)
+        sl.setSpacing(6)
+        sl.addWidget(lbl("统计图表", "overline"))
+        sl.addSpacing(6)
         self.nav = {}
         for index, (key, title, desc) in enumerate(ANALYSES, 1):
             b = btn(f"{index:02}   {title}", lambda checked=False, k=key: self.change_analysis(k))
@@ -235,30 +217,30 @@ class ChartWindow(QMainWindow):
             self.nav[key] = b
             sl.addWidget(b)
         sl.addStretch()
-        sl.addWidget(lbl("测试数据工作区", "overline"))
-        sl.addWidget(lbl("13 份源表\n4,226 条来源记录", wrap=True))
-        sl.addSpacing(12)
-        sl.addWidget(btn("查看图表与口径说明", self.about))
-        sl.addWidget(lbl("原始文件只读\n未自动合并双边记录", "overline"))
+        self.source_note = lbl("", "overline", True)
+        sl.addWidget(self.source_note)
+        sl.addWidget(btn("图表与口径说明", self.about))
         body.addWidget(side)
         main = QWidget()
         ml = QVBoxLayout(main)
-        ml.setContentsMargins(20, 16, 20, 12)
-        ml.setSpacing(10)
+        ml.setContentsMargins(18, 12, 18, 10)
+        ml.setSpacing(8)
         body.addWidget(main, 1)
         title_row = QHBoxLayout()
         self.heading = lbl("通联趋势概览", "heading")
         title_row.addWidget(self.heading)
         title_row.addStretch()
-        title_row.addWidget(lbl("测试数据 / 来源可追溯", "muted"))
+        title_row.addWidget(lbl("来源可追溯", "muted"))
         title_row.addWidget(btn("导出图表 / 数据…", self.show_export, "export"))
         ml.addLayout(title_row)
         filters = QHBoxLayout()
         filters.setSpacing(8)
-        filters.addWidget(lbl("人物"))
+        self.person_label = lbl("人物")
+        filters.addWidget(self.person_label)
         people = sorted({r["owner"] for r in self.records})
         self.person = combo([("全部人物 · 来源统计", "")] + [(n, n) for n in people])
-        self.person.setCurrentIndex(self.person.findData("沈海辰"))
+        idx = self.person.findData("沈海辰")
+        self.person.setCurrentIndex(idx if idx >= 0 else (1 if people else 0))
         self.person.setMinimumWidth(130)
         filters.addWidget(self.person)
         self.kind = combo([("通信话单", "calls"), ("资金账单", "funds")])
@@ -269,15 +251,19 @@ class ChartWindow(QMainWindow):
             q.setCalendarPopup(True)
             q.setDisplayFormat("yyyy-MM-dd")
             q.setMinimumWidth(120)
+        self.to_label = lbl("至", "muted")
         filters.addWidget(self.start)
-        filters.addWidget(lbl("至", "muted"))
+        filters.addWidget(self.to_label)
         filters.addWidget(self.end)
         self.currency = combo([("人民币 CNY", "CNY"), ("币种缺失", "")])
         self.currency.setEnabled(False)
         filters.addWidget(self.currency)
-        filters.addWidget(btn("重置", self.reset))
+        self.reset_button = btn("重置", self.reset)
+        filters.addWidget(self.reset_button)
         filters.addStretch()
         ml.addLayout(filters)
+        for w in (self.person_label, self.person, self.start, self.to_label, self.end, self.reset_button):
+            w.setVisible(not embedded)
         cards = QHBoxLayout()
         cards.setSpacing(10)
         self.cards = []
@@ -285,7 +271,7 @@ class ChartWindow(QMainWindow):
             card = QFrame()
             card.setObjectName("card")
             layout = QVBoxLayout(card)
-            layout.setContentsMargins(16, 9, 16, 9)
+            layout.setContentsMargins(14, 7, 14, 7)
             layout.setSpacing(0)
             cap = lbl(title, "muted")
             value = lbl("—", "cardvalue")
@@ -298,11 +284,16 @@ class ChartWindow(QMainWindow):
         controls.addWidget(lbl("图表样式", "muted"))
         self.style = combo([])
         controls.addWidget(self.style)
-        controls.addSpacing(14)
+        controls.addSpacing(12)
         controls.addWidget(lbl("统计指标", "muted"))
         self.metric_box = combo([])
         controls.addWidget(self.metric_box)
-        controls.addSpacing(14)
+        controls.addSpacing(12)
+        self.grain_label = lbl("时间粒度", "muted")
+        controls.addWidget(self.grain_label)
+        self.grain = combo([("按月", "month"), ("按周", "week"), ("按日", "day")])
+        controls.addWidget(self.grain)
+        controls.addSpacing(12)
         controls.addWidget(lbl("对象排名", "muted"))
         self.top = combo([("前 5 名", 5), ("前 8 名", 8), ("前 10 名", 10)])
         controls.addWidget(self.top)
@@ -343,6 +334,12 @@ class ChartWindow(QMainWindow):
         dr.addStretch()
         self.selection = lbl("全部来源记录", "muted")
         dr.addWidget(self.selection)
+        self.search = QLineEdit()
+        self.search.setPlaceholderText("搜索明细…")
+        self.search.setClearButtonEnabled(True)
+        self.search.setMaximumWidth(200)
+        self.search.textChanged.connect(self.filter_table)
+        dr.addWidget(self.search)
         dr.addWidget(btn("清除图形选择", self.clear_selection))
         dr.addWidget(btn("查看原始字段", self.show_raw))
         dl.addLayout(dr)
@@ -364,11 +361,11 @@ class ChartWindow(QMainWindow):
         self.table.setSelectionMode(QAbstractItemView.SingleSelection)
         self.table.setAlternatingRowColors(True)
         self.table.verticalHeader().hide()
-        self.table.verticalHeader().setDefaultSectionSize(29)
+        self.table.verticalHeader().setDefaultSectionSize(27)
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.Interactive)
         self.table.horizontalHeader().setStretchLastSection(True)
         self.table.setMinimumHeight(120)
-        for i, width in enumerate([168, 110, 75, 215, 140, 200, 72, 155]):
+        for i, width in enumerate([160, 100, 110, 215, 140, 180, 60, 155]):
             self.table.setColumnWidth(i, width)
         self.table.itemDoubleClicked.connect(lambda _: self.show_raw())
         dl.addWidget(self.table, 1)
@@ -383,11 +380,27 @@ class ChartWindow(QMainWindow):
         self.currency.currentIndexChanged.connect(self.refresh)
         self.start.dateChanged.connect(self.refresh)
         self.end.dateChanged.connect(self.refresh)
-        self.style.currentIndexChanged.connect(self.refresh)
-        self.metric_box.currentIndexChanged.connect(self.refresh)
-        self.top.currentIndexChanged.connect(self.refresh)
+        for w in (self.style, self.metric_box, self.top, self.grain):
+            w.currentIndexChanged.connect(self.refresh)
         self.guard = False
         self.change_analysis("trend")
+
+    def set_records(self, records):
+        self.records = records
+        self.refresh()
+
+    def apply_scope(self, person, start, end):
+        """Driven by the main window's global filter bar."""
+        self.guard = True
+        idx = self.person.findData(person or "")
+        if idx < 0 and person:
+            self.person.addItem(person, person)
+            idx = self.person.count() - 1
+        self.person.setCurrentIndex(max(idx, 0))
+        self.start.setDate(QDate.fromString(start, "yyyy-MM-dd"))
+        self.end.setDate(QDate.fromString(end, "yyyy-MM-dd"))
+        self.guard = False
+        self.refresh()
 
     def reset(self):
         self.guard = True
@@ -434,6 +447,8 @@ class ChartWindow(QMainWindow):
             self.style.addItem(t, d)
         self.configure_metrics()
         self.top.setEnabled(key in ("ranking", "flow"))
+        self.grain.setVisible(key == "trend")
+        self.grain_label.setVisible(key == "trend")
         for k, b in self.nav.items():
             b.setChecked(k == key)
         self.guard = False
@@ -449,6 +464,7 @@ class ChartWindow(QMainWindow):
             metric=self.metric_box.currentData(),
             style=self.style.currentData(),
             top_n=self.top.currentData(),
+            granularity=self.grain.currentData(),
             selected=self.selected_label,
         )
 
@@ -457,7 +473,7 @@ class ChartWindow(QMainWindow):
             return
         s = self.scope()
         self.rows = select_rows(self.records, s["person"], s["kind"], s["start"], s["end"], s["currency"])
-        self.view = build_view(self.rows, self.analysis, s["metric"], s["top_n"])
+        self.view = build_view(self.rows, self.analysis, s["metric"], s["top_n"], s["granularity"])
         self.selected_label = "全部来源记录"
         funds = s["kind"] == "funds"
         label = dict((k, t) for k, t, d in ANALYSES)[self.analysis]
@@ -491,24 +507,45 @@ class ChartWindow(QMainWindow):
         toptext = (
             f"前 {s['top_n']} 名 + 其余合计"
             if self.analysis in ("ranking", "flow")
-            else "零值月份保留" if self.analysis == "trend" else "单击图形筛选明细"
+            else "零值时段保留；无数据的系列不画" if self.analysis == "trend" else "单击图形筛选明细"
         )
         issues = Counter(x for r in self.rows for x in r["issues"])
         issuehtml = (
             "<br>".join(f"{k} <b>{n}</b>" for k, n in issues.most_common(4)) or "当前记录无格式核对提示"
         )
         total_label = "有效指标合计" if self.analysis != "flow" else "选中来源的有效金额合计"
+        extra = ""
+        if self.analysis == "flow":
+            un = [
+                (i["label"], i["value"], side)
+                for side in ("in", "out")
+                for i in self.view.get("unattributed_" + side, [])
+            ]
+            if un:
+                extra = (
+                    "<b>无对手账号的记录</b><br>"
+                    + "<br>".join(
+                        f"{l}（{'转入' if side == 'in' else '转出'}）{fmt(v)} 元" for l, v, side in un
+                    )
+                    + "<br>灰色表示，不计入净额。<hr>"
+                )
         self.insight.setHtml(
-            f'<div style="color:#50677d;line-height:1.6"><b style="color:#243e54">{explanation}</b><p style="color:#168bdf;font-size:21px">{fmt(self.view["total"])} <span style="font-size:12px">{self.view["unit"]}</span></p>{total_label}<hr><b>展示范围</b><br>{toptext}<br>未知方向 {unknown} 条<br>图表排除 {self.view["excluded"]} 条<hr><b>数据核对</b><br>{issuehtml}<hr>'
+            f'<div style="color:#50677d;line-height:1.6"><b style="color:#243e54">{explanation}</b>'
+            f'<p style="color:#257de0;font-size:21px">{fmt(self.view["total"])} <span style="font-size:12px">{self.view["unit"]}</span></p>'
+            f"{total_label}<hr><b>展示范围</b><br>{toptext}<br>未知方向 {unknown} 条<br>图表排除 {self.view['excluded']} 条<hr>{extra}"
+            f"<b>数据核对</b><br>{issuehtml}<hr>"
             + (
-                "净额按对手标识计算；缺失对手、方向不明、负金额及无效金额不参与。流入与流出不保证相等；不代表账户余额或多跳资金路径。"
+                "净额按对手标识计算；方向不明、负金额及无效金额不参与。流入与流出不保证相等；不代表账户余额或多跳资金路径（多跳请用“资金追踪”）。"
                 if self.analysis == "flow"
                 else "以原表每条记录为单位。图形明细保留文件名、行号及核对提示。"
             )
             + "</div>"
         )
         self.foot.setText(
-            "人物按文件标签归组，未验证身份；统计来源行，未合并双边记录。金额分币种；全库 2 条时间无效记录不进入时间图。"
+            "人物按文件标签归组，未验证身份；统计来源行，未合并双边记录。金额分币种；时间无效的记录不进入时间图。"
+        )
+        self.source_note.setText(
+            f"{len({r['path'] for r in self.records})} 份源表\n{len(self.records):,} 条来源记录"
         )
         self.clear_selection()
 
@@ -530,7 +567,8 @@ class ChartWindow(QMainWindow):
                 r["time"],
                 r["owner"],
                 r["raw_direction"] or "方向待核",
-                (r["peer_name"] + " / " if r["peer_name"] else "") + (r["peer_id"] or "对手缺失"),
+                (r["peer_name"] + " / " if r["peer_name"] else "")
+                + (r["peer_id"] or r.get("category") or "对手缺失"),
                 number,
                 r["file"],
                 str(r["row"]),
@@ -541,6 +579,16 @@ class ChartWindow(QMainWindow):
                 item.setToolTip(t)
                 self.table.setItem(i, j, item)
         self.detail_label.setText(f"来源明细  /  {len(rows):,} 条")
+        self.filter_table(self.search.text())
+
+    def filter_table(self, text):
+        text = (text or "").strip().lower()
+        for i in range(self.table.rowCount()):
+            hit = not text or any(
+                text in (self.table.item(i, j).text().lower() if self.table.item(i, j) else "")
+                for j in range(self.table.columnCount())
+            )
+            self.table.setRowHidden(i, not hit)
 
     def choose_ids(self, ids, title):
         wanted = set(ids)
@@ -562,6 +610,9 @@ class ChartWindow(QMainWindow):
         if i < 0:
             return
         r = self.detail_rows[i]
+        if self.on_raw:
+            self.on_raw(r)
+            return
         d = QDialog(self)
         d.setWindowTitle("原始字段与来源定位")
         d.resize(800, 650)
@@ -611,30 +662,62 @@ class ChartWindow(QMainWindow):
             raise ValueError("不支持的导出格式")
         return path
 
+    def about(self):
+        QMessageBox.information(
+            self,
+            "图表来源与统计口径",
+            "样式参照美亚帮助章节：\n11.2.1 话单智能分析：趋势柱图、对象排名、方向饼图；\n11.2.2 账单智能分析：收支统计、净额桑基；\n"
+            "11.10.2 频率分析：柱状、折线、饼、散点切换；\n11.12.2 资金特征：环状图、导出图片。\n\n"
+            "星期 × 小时热力图为本工作台扩展。\n颜色：转入/呼入＝青绿，转出/呼出＝蓝，方向待核＝灰；没有数据的系列不画。\n"
+            "来源行不自动去重；图中姓名不代表身份已核实；无效金额、负金额不参与金额统计；无对手账号的现金、费用等以灰色单列，不计入净额。",
+        )
+
+
+class ChartWindow(QMainWindow):
+    """Stand-alone chart window (``--charts``). All chart state lives on ``self.panel``."""
+
+    def __init__(self, records=None):
+        super().__init__()
+        self.setWindowTitle("通联资金分析工作台 · 统计图表")
+        self.resize(1680, 980)
+        self.setMinimumSize(1250, 810)
+        self.windows = []
+        root = QWidget()
+        self.setCentralWidget(root)
+        outer = QVBoxLayout(root)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
+        header = QWidget()
+        header.setObjectName("header")
+        header.setFixedHeight(56)
+        hl = QHBoxLayout(header)
+        hl.setContentsMargins(24, 0, 20, 0)
+        hl.addWidget(lbl("通联资金分析工作台 · 统计图表", "brand"))
+        hl.addStretch()
+        hl.addWidget(btn("打开完整工作台", self.open_main))
+        hl.addWidget(btn("保存页面截图", self.capture))
+        outer.addWidget(header)
+        self.panel = ChartPanel(records)
+        outer.addWidget(self.panel, 1)
+        # QMainWindow.style() would shadow the panel's chart-style combo box for Python callers
+        self.style = self.panel.style
+
+    def __getattr__(self, name):
+        panel = self.__dict__.get("panel")
+        if panel is None:
+            raise AttributeError(name)
+        return getattr(panel, name)
+
     def capture(self):
-        path = HERE / "图表截图" / f"{self.analysis}_{self.style.currentData()}.png"
+        path = HERE / "图表截图" / f"{self.panel.analysis}_{self.panel.style.currentData()}.png"
         path.parent.mkdir(exist_ok=True)
         self.grab().save(str(path))
         self.statusBar().showMessage("页面截图已保存：" + str(path), 15000)
         return path
 
-    def about(self):
-        QMessageBox.information(
-            self,
-            "图表来源与统计口径",
-            "样式参照美亚本地官方帮助：\n11.2.1 话单智能分析：趋势柱图、对象排名、方向饼图；\n11.2.2 账单智能分析：收支统计、净额桑基；\n11.10.2 频率分析：柱状、折线、饼、散点切换；\n11.12.2 资金特征：环状图、导出图片。\n\n星期 × 小时热力图为本工作台扩展。\n当前是独立演示，不是美亚原程序。来源行不自动去重；图中姓名不代表身份已核实；无效金额、负金额不参与金额统计。",
-        )
+    def open_main(self):
+        from main_window import MainWindow
 
-    def open_joint(self):
-        from demo_app import Main
-
-        w = Main()
-        self.windows.append(w)
-        w.showMaximized()
-
-    def open_cleaning(self):
-        from cleaning_ui import CleaningWindow
-
-        w = CleaningWindow(load_data("demo_data.json"))
+        w = MainWindow()
         self.windows.append(w)
         w.showMaximized()

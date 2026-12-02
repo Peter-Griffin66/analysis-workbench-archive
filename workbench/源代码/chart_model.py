@@ -1,10 +1,13 @@
 """Exact source-perspective aggregations for the chart workbench."""
 
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta
 from decimal import Decimal, InvalidOperation
 
-COLORS = ["#168bdf", "#21ac91", "#eeac48", "#8967d8", "#55b9cd", "#eb7b80"]
+import theme
+
+# incoming = teal, outgoing = blue, unknown direction = neutral grey (see theme.py)
+COLORS = [theme.OUT, theme.IN, theme.UNKNOWN]
 DIRECTIONS = ["in", "out", "unknown"]
 
 
@@ -38,7 +41,33 @@ def peer_label(r):
     return (r["peer_name"] or "未记载姓名") + " · " + r["peer_id"][-4:]
 
 
-def build_view(rows, analysis, metric="count", top_n=8):
+def bucket_key(time, granularity):
+    if granularity == "day":
+        return time[:10]
+    if granularity == "week":
+        d = datetime.fromisoformat(time[:10])
+        return (d - timedelta(days=d.weekday())).strftime("%Y-%m-%d")
+    return time[:7]
+
+
+def bucket_range(first, last, granularity):
+    if granularity == "month":
+        y, mo = map(int, first.split("-"))
+        while f"{y:04}-{mo:02}" <= last:
+            yield f"{y:04}-{mo:02}"
+            mo += 1
+            if mo == 13:
+                y += 1
+                mo = 1
+        return
+    d, end = datetime.fromisoformat(first), datetime.fromisoformat(last)
+    step = timedelta(days=7 if granularity == "week" else 1)
+    while d <= end:
+        yield d.strftime("%Y-%m-%d")
+        d += step
+
+
+def build_view(rows, analysis, metric="count", top_n=8, granularity="month"):
     if metric == "amount" and len({r["currency"] for r in rows if r["currency"]}) > 1:
         raise ValueError("金额不能跨币种合计")
     unit = {"count": "条", "duration": "分钟", "amount": "元"}[metric]
@@ -71,20 +100,23 @@ def build_view(rows, analysis, metric="count", top_n=8):
         b["series_ids"][si].append(r["id"])
 
     if analysis == "trend":
-        months = sorted({r["time"][:7] for r, v in eligible})
-        if months:
-            y, mo = map(int, months[0].split("-"))
-            while f"{y:04}-{mo:02}" <= months[-1]:
-                key = f"{y:04}-{mo:02}"
+        keys = sorted({bucket_key(r["time"], granularity) for r, v in eligible})
+        if keys:
+            if granularity == "day" and len(list(bucket_range(keys[0], keys[-1], "day"))) > 400:
+                granularity = "week"
+                keys = sorted({bucket_key(r["time"], granularity) for r, v in eligible})
+            for key in bucket_range(keys[0], keys[-1], granularity):
                 buckets[key] = dict(
-                    key=key, label=key, values=[Decimal(0)] * 3, ids=[], series_ids=[[], [], []]
+                    key=key,
+                    label=key + (" 周" if granularity == "week" else ""),
+                    values=[Decimal(0)] * 3,
+                    ids=[],
+                    series_ids=[[], [], []],
                 )
-                mo += 1
-                if mo == 13:
-                    y += 1
-                    mo = 1
         for r, v in eligible:
-            add(r["time"][:7], r["time"][:7], r, v)
+            k = bucket_key(r["time"], granularity)
+            add(k, k, r, v)
+        result["granularity"] = granularity
     elif analysis == "ranking":
         for r, v in eligible:
             key = r["peer_id"] or "missing:" + r["id"]
@@ -129,6 +161,18 @@ def build_view(rows, analysis, metric="count", top_n=8):
         if metric != "amount":
             raise ValueError("净资金流向使用金额")
         admitted = [(r, v) for r, v in eligible if r["peer_id"] and r["direction"] in ("in", "out")]
+        # rows without a counterparty account (cash, fees, …) are shown in grey, never in the net totals
+        for side in ("in", "out"):
+            groups = {}
+            for r, v in eligible:
+                if not r["peer_id"] and r["direction"] == side:
+                    g = groups.setdefault(r.get("category") or "对手缺失", dict(value=Decimal(0), ids=[]))
+                    g["value"] += v
+                    g["ids"].append(r["id"])
+            result["unattributed_" + side] = [
+                dict(key=f"un-{side}-{k}", label=k, value=str(g["value"]), ids=g["ids"])
+                for k, g in sorted(groups.items(), key=lambda kv: -kv[1]["value"])
+            ]
         result["excluded"] = len(rows) - len(admitted)
         result["eligible_ids"] = [r["id"] for r, v in admitted]
         for r, v in admitted:
@@ -158,6 +202,8 @@ def build_view(rows, analysis, metric="count", top_n=8):
         result["net_change"] = str(Decimal(result["net_in"]) - Decimal(result["net_out"]))
     else:
         raise ValueError(analysis)
+    for i, entry in enumerate(legend):
+        entry["empty"] = not any(b["values"][i] for b in buckets.values())
     for b in buckets.values():
         b["values"] = [str(x) for x in b["values"]]
     result["items"] = list(buckets.values())

@@ -165,7 +165,9 @@ class ExportDialog(QDialog):
     def set_default_path(self, *_):
         stamp = datetime.now(timezone(timedelta(hours=8))).strftime("%Y%m%d_%H%M%S_%f")
         ext = "xlsx" if self.format.currentIndex() == 0 else "zip"
-        self.path.setText(str(HERE / "导出结果" / f"清洗结果_17条_{stamp}.{ext}"))
+        self.path.setText(
+            str(HERE / "导出结果" / f"清洗结果_{self.result['summary']['records']}条_{stamp}.{ext}")
+        )
 
     def browse(self):
         ext = "Excel 工作簿 (*.xlsx)" if self.format.currentIndex() == 0 else "CSV 数据包 (*.zip)"

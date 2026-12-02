@@ -10,7 +10,12 @@ def run():
         from package_check import check
 
         return check()
-    from demo_app import main
+    if "--legacy" in sys.argv:
+        # the original 17-row interaction demo, kept for reference
+        from demo_app import main
+
+        return main()
+    from main_window import main
 
     return main()
 

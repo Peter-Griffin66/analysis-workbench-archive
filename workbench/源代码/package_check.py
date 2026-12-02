@@ -71,6 +71,30 @@ def check():
                 assert v.canvas.hits
                 rendered.append(style)
         v.close()
+    # new single-window workbench on a throw-away workspace
+    from main_window import MainWindow
+    from workspace import Workspace
+
+    with tempfile.TemporaryDirectory(prefix="workbench-main-") as tmp:
+        tmp = Path(tmp)
+        ws = Workspace(tmp / "check.sqlite")
+        assert len(ws.records) == 4226 and sum(len(e["records"]) == 2 for e in ws.events) > 200
+        m = MainWindow(ws)
+        m.snapshot_dir = lambda: tmp
+        m.export_dir = lambda: tmp
+        m.resize(1500, 900)
+        m.show()
+        pages = []
+        for key in m.pages:
+            m.go(key)
+            app.processEvents()
+            pages.append(key)
+        m.go("trace", start="c:现金存入:沈海辰")
+        assert any("朱离" in p["chain"] for p in m.pages["trace"].result["paths"])
+        html_report = m.export_report(tmp / "report.html", open_after=False)
+        assert html_report.stat().st_size > 10000
+        m.close()
+        ws.store.close()
     report = {
         "status": "PASS",
         "bundle_root": str(ROOT),
@@ -83,6 +107,7 @@ def check():
         "charts": rendered,
         "export_formats": ["XLSX", "CSV ZIP", "PNG", "SVG"],
         "source_hashes": "13/13 unchanged",
+        "workbench_pages": pages,
     }
     (ROOT / "打包运行验证.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"

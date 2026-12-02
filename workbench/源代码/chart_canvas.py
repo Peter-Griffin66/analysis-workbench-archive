@@ -7,11 +7,13 @@ from PySide6.QtCore import Qt, QRectF, QPointF, Signal, QSize
 from PySide6.QtGui import QColor, QPen, QFont, QPainter, QPainterPath, QLinearGradient
 from PySide6.QtWidgets import QWidget, QToolTip
 
-INK = "#253c53"
-MUTED = "#7b8c9d"
-GRID = "#e9eff5"
-BLUE = "#168bdf"
-GREEN = "#21ac91"
+import theme
+
+INK = theme.INK
+MUTED = theme.INK_2
+GRID = theme.GRID
+BLUE = theme.OUT  # outgoing
+GREEN = theme.IN  # incoming
 
 
 def fmt(v):
@@ -105,6 +107,8 @@ class ChartCanvas(QWidget):
     def legend(self, p, w, y=77):
         x = 28
         for s in self.view["legend"]:
+            if s.get("empty"):
+                continue
             p.setPen(Qt.NoPen)
             p.setBrush(QColor(s["color"]))
             p.drawRoundedRect(QRectF(x, y + 4, 9, 9), 2, 2)
@@ -150,7 +154,11 @@ class ChartCanvas(QWidget):
                     MUTED,
                     Qt.AlignCenter,
                 )
+        active = [s for s, series in enumerate(self.view["legend"]) if not series.get("empty")] or [0]
         for s, series in enumerate(self.view["legend"]):
+            if s not in active:
+                continue
+            slot = active.index(s)
             pts = [
                 QPointF(
                     box.left() + step * (k + 0.5), box.bottom() - float(i["values"][s]) / mx * box.height()
@@ -183,9 +191,9 @@ class ChartCanvas(QWidget):
                 color = QColor(series["color"])
                 selected = bool(self.selected.intersection(ids))
                 if style == "bar":
-                    bw = max(2, step * 0.65 / 3)
+                    bw = max(2, step * 0.65 / len(active))
                     rect = QRectF(
-                        box.left() + k * step + step * 0.175 + s * bw,
+                        box.left() + k * step + step * 0.175 + slot * bw,
                         pt.y(),
                         bw - 1,
                         max(0.5, box.bottom() - pt.y()),
@@ -342,7 +350,7 @@ class ChartCanvas(QWidget):
         for i in items:
             v = sum(float(x) for x in i["values"])
             t = (v / mx) ** 0.55 if v else 0
-            color = QColor(round(239 - 216 * t), round(246 - 100 * t), round(252 - 31 * t))
+            color = QColor(theme.ramp(t))
             rect = QRectF(left + i["hour"] * cw + 2, top + i["day"] * ch + 2, cw - 4, ch - 4)
             p.setPen(QPen(QColor(INK), 2) if self.selected.intersection(i["ids"]) else Qt.NoPen)
             p.setBrush(color)
@@ -371,7 +379,7 @@ class ChartCanvas(QWidget):
             t = j / 6
             p.fillRect(
                 QRectF(w - 230 + j * 23, y + 4, 20, 10),
-                QColor(round(239 - 216 * t), round(246 - 100 * t), round(252 - 31 * t)),
+                QColor(theme.ramp(t)),
             )
         self.text(p, w - 270, y, 38, 20, "低", 8, MUTED)
         self.text(p, w - 60, y, 30, 20, "高", 8, MUTED)
@@ -420,13 +428,18 @@ class ChartCanvas(QWidget):
         out = v.get("outgoing", [])
         a = float(v.get("net_in", 0))
         b = float(v.get("net_out", 0))
+        # rows without a counterparty account (cash, fees…) are drawn in grey and never enter the net totals
+        inc = [dict(i, grey=False) for i in inc] + [dict(i, grey=True) for i in v.get("unattributed_in", [])]
+        out = [dict(i, grey=False) for i in out] + [dict(i, grey=True) for i in v.get("unattributed_out", [])]
+        ta = sum(float(i["value"]) for i in inc)
+        tb = sum(float(i["value"]) for i in out)
         avail = h - 170
         gap = 13
-        if max(a, b) <= 0:
+        if max(ta, tb) <= 0:
             self.text(p, 0, 100, w, h - 150, "可确认对手的净额为 0", 12, MUTED, Qt.AlignCenter)
             return
         scale = min(
-            [(avail - gap * (len(items) - 1)) / total for items, total in [(inc, a), (out, b)] if total > 0]
+            [(avail - gap * (len(items) - 1)) / total for items, total in [(inc, ta), (out, tb)] if total > 0]
         )
         scale = max(scale, 0.000000001)
         cy = 109 + avail / 2
@@ -434,7 +447,7 @@ class ChartCanvas(QWidget):
         left = 192
         right = w - 200
         barw = 13
-        ch = max(a, b) * scale
+        ch = max(ta, tb) * scale
         self.text(p, 20, 79, 240, 22, "净流入对手  /  " + fmt(a) + " 元", 10, GREEN, bold=True)
         self.text(
             p,
@@ -448,10 +461,11 @@ class ChartCanvas(QWidget):
             Qt.AlignRight | Qt.AlignVCenter,
             True,
         )
-        for incoming, items, total, color in [(True, inc, a, GREEN), (False, out, b, BLUE)]:
+        for incoming, items, total, side_color in [(True, inc, ta, GREEN), (False, out, tb, BLUE)]:
             y = cy - (total * scale + max(0, len(items) - 1) * gap) / 2
             center_y = cy - total * scale / 2
             for index, item in enumerate(items):
+                color = theme.PSEUDO if item["grey"] else side_color
                 thick = float(item["value"]) * scale
                 node_x = left if incoming else right
                 target_x = center - 17 if incoming else center + 17
@@ -482,11 +496,12 @@ class ChartCanvas(QWidget):
                 leader.lineTo(QPointF(lx, label_y))
                 p.setPen(QPen(QColor("#bdcfdc"), 0.8))
                 p.drawPath(leader)
+                name = item["label"] + ("（不计入净额）" if item["grey"] else "")
                 if slot >= 35:
-                    self.text(p, tx, label_y - 18, tw, 18, item["label"], 9, INK, align)
-                    self.text(p, tx, label_y, tw, 18, fmt(item["value"]) + " 元", 9, color, align, True)
+                    self.text(p, tx, label_y - 18, tw, 18, name, 9, INK, align)
+                    self.text(p, tx, label_y, tw, 18, fmt(item["value"]) + " 元", 9, INK, align, True)
                 else:
-                    self.text(p, tx, label_y - 12, tw, 24, item["label"], 9, INK, align)
+                    self.text(p, tx, label_y - 12, tw, 24, name, 9, INK, align)
                 self.hit(
                     QRectF(tx, label_y - slot / 2, tw, slot),
                     item["ids"],
@@ -496,7 +511,11 @@ class ChartCanvas(QWidget):
                 self.hit(
                     path,
                     item["ids"],
-                    f"{item['label']}\n净{'流入' if incoming else '流出'} {Decimal(item['value']):,f} 元\n包含双方方向 {len(item['ids'])} 条来源记录",
+                    (
+                        f"{item['label']}\n{'转入' if incoming else '转出'} {Decimal(item['value']):,f} 元\n无对手账号，{len(item['ids'])} 条来源记录；不计入净额"
+                        if item["grey"]
+                        else f"{item['label']}\n净{'流入' if incoming else '流出'} {Decimal(item['value']):,f} 元\n包含双方方向 {len(item['ids'])} 条来源记录"
+                    ),
                     item["label"] + " / 净" + ("流入" if incoming else "流出"),
                 )
                 y += thick + gap
