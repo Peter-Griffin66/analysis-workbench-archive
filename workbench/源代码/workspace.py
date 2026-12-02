@@ -54,9 +54,16 @@ class Workspace:
         self.store.put(records, files)
         self.store.set_meta("origin", "随包示例数据")
 
+    def next_file_index(self):
+        """First file index not used by any stored record id ("<index>-<sheet>-<row>:<n>").
+
+        Never derived from the current file count: after a file is removed that would reuse an index
+        still held by a later file and overwrite its records."""
+        used = [int(r["id"].split("-", 1)[0]) for r in self.records if r["id"].split("-", 1)[0].isdigit()]
+        return max([999] + used) + 1
+
     def import_inspections(self, inspections):
-        existing = len(self.store.files())
-        records, files = import_files(inspections, start_index=1000 + existing)
+        records, files = import_files(inspections, start_index=self.next_file_index())
         self.store.put(records, files)
         self.reload()
         return len(records)

@@ -63,6 +63,12 @@ def build_events(records, entities, settings=None):
         right = [r for r in group if "p:" + r["owner"] == dst]
         for a in left:
             for b in right:
+                # the two sides of one event live in two different files; when someone moves money
+                # between their own accounts (src == dst) one row must be the outgoing side
+                if a["id"] == b["id"] or a["path"] == b["path"]:
+                    continue
+                if src == dst and not (a["direction"] == "out" and b["direction"] == "in"):
+                    continue
                 dt = abs(info[a["id"]]["t"] - info[b["id"]]["t"])
                 if kind == "calls":
                     ok = dt <= s.call_seconds and (

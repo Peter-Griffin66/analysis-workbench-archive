@@ -1,15 +1,22 @@
 """SQLite workspace: imported records survive restarts and scale past what a JSON cache can hold.
 
-The database lives in <bundle>/工作区/workbench.sqlite. Source workbooks are never written.
+The database lives in <bundle>/工作区/workbench.sqlite (or the per-user data folder when the bundle
+folder is read-only). Source workbooks are never written.
 """
 
 import json
 import sqlite3
 from pathlib import Path
 
-from app_paths import ROOT
+from app_paths import writable_dir
 
-DEFAULT_DB = ROOT / "工作区" / "workbench.sqlite"
+DEFAULT_DB = None  # resolved when the store is opened, see default_db()
+
+
+def default_db():
+    return writable_dir("工作区") / "workbench.sqlite"
+
+
 SCHEMA_VERSION = "2"
 
 SCHEMA = """
@@ -26,7 +33,7 @@ CREATE INDEX IF NOT EXISTS records_path ON records(path);
 
 class Store:
     def __init__(self, path=DEFAULT_DB):
-        self.path = Path(path)
+        self.path = Path(path) if path else default_db()
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(str(self.path))
         self.db.executescript(SCHEMA)

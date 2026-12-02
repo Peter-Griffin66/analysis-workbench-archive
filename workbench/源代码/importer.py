@@ -145,13 +145,30 @@ def cell_value(c):
     return v
 
 
+def unique_headers(headers):
+    """Keep every column: a repeated header becomes "备注#2", "备注#3"… instead of overwriting the first."""
+    seen, out = {}, []
+    for h in headers:
+        if h:
+            seen[h] = seen.get(h, 0) + 1
+            h = h if seen[h] == 1 else f"{h}#{seen[h]}"
+        out.append(h)
+    return out
+
+
+def duplicate_headers(headers):
+    return sorted({h for h in headers if h and headers.count(h) > 1})
+
+
 def read_rows(path):
     """Yield (sheet, row_number, raw) with raw = {header: {value, cell, type}}; empty rows skipped."""
     wb = openpyxl.load_workbook(path, read_only=True, data_only=False)
     try:
         for ws in wb:
             it = ws.iter_rows()
-            headers = [str(c.value).strip() if c.value is not None else "" for c in next(it, [])]
+            headers = unique_headers(
+                [str(c.value).strip() if c.value is not None else "" for c in next(it, [])]
+            )
             for rn, cells in enumerate(it, 2):
                 if not any(c.value is not None and str(c.value).strip() for c in cells):
                     continue
@@ -210,7 +227,8 @@ def has_negative_amounts(path, header, limit=400):
 def inspect(path, templates=None):
     """Describe a file before import: type, mapping, template and suggested rules."""
     path = Path(path)
-    headers = read_headers(path)
+    original = read_headers(path)
+    headers = unique_headers(original)
     sig = signature(headers)
     template = find_template(templates if templates is not None else load_templates(), sig)
     kind = template["kind"] if template else guess_kind(headers, path)
@@ -237,6 +255,7 @@ def inspect(path, templates=None):
         template=template.get("name") if template else "",
         owner=owner_label(path),
         missing=missing,
+        duplicates=duplicate_headers(original),
     )
 
 
@@ -282,6 +301,7 @@ def enrich(record, kind, mapping, rule="column"):
     raw = record["raw"]
     g = lambda f: text(raw, mapping.get(f))  # noqa: E731
     record.setdefault("notes", [])
+    record["mapping"] = dict(mapping)  # kept so later steps (cleaning export) use the confirmed columns
     record["own_name"] = g("own_name")
     record["own_id_prefix"] = damaged_prefix(record.get("owner_id", ""))
     record["peer_id_prefix"] = damaged_prefix(record.get("peer_id", ""))
@@ -417,12 +437,25 @@ def enrich_cached(records, templates=None):
 TEMPLATE_RESOLVED = ("方向无法识别", "负金额待核")
 
 
+def mapping_of(record, templates):
+    """The column mapping a record was imported with; older workspaces fall back to headers + templates."""
+    if record.get("mapping"):
+        return record["mapping"]
+    headers = list(record["raw"].keys())
+    mapping = guess_mapping(record["kind"], headers)
+    t = find_template(templates, signature(headers))
+    if t:
+        mapping.update(t.get("mapping", {}))
+    return mapping
+
+
 def cleaning_result(records):
     """Full cleaning result for export: ``clean_batch`` on the original rows, then the confirmed
     import-template rules, so the exported sheets match what the analysis pages use.
 
     For rows whose direction comes from the amount sign, the sign becomes the direction, the amount
     becomes positive and payer/payee are filled; both steps are written to the change log."""
+    templates = load_templates()
     groups = [
         dict(
             id=r["id"].replace(":", "-"),
@@ -434,7 +467,7 @@ def cleaning_result(records):
                     sha256=r["sha256"],
                     sheet=r["sheet"],
                     row=r["row"],
-                    raw=alias_raw(r["raw"], r["kind"], guess_mapping(r["kind"], list(r["raw"]))),
+                    raw=alias_raw(r["raw"], r["kind"], mapping_of(r, templates)),
                 )
             ],
         )

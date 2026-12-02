@@ -543,7 +543,7 @@ class ChartCanvas(QWidget):
         found = next((hit for hit in reversed(self.hits) if hit[0].contains(pt)), None)
         self.setCursor(Qt.PointingHandCursor if found else Qt.ArrowCursor)
         if found:
-            QToolTip.showText(event.globalPosition().toPoint(), found[2], self)
+            QToolTip.showText(event.globalPosition().toPoint(), theme.tip(found[2]), self)
         else:
             QToolTip.hideText()
 

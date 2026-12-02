@@ -37,6 +37,14 @@ DIRECTION_COLOR = {"in": IN, "out": OUT, "unknown": UNKNOWN}
 RAMP = ["#eef5fd", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 
 
+def tip(text):
+    """Tooltip text shown literally. Qt renders anything that looks like HTML, so data from Excel
+    (names, numbers, notes) is escaped and explicitly marked as rich text."""
+    import html
+
+    return "<qt>" + html.escape(str(text)).replace("\n", "<br>") + "</qt>"
+
+
 def ramp(t):
     """Map 0..1 to the sequential ramp."""
     t = max(0.0, min(1.0, t))

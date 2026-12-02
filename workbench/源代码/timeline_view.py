@@ -205,7 +205,9 @@ class EventTimeline(QWidget):
             v = f"{ev['duration']} 秒" if ev["kind"] == "calls" else f"{ev['amount']} {ev['currency']}"
             QToolTip.showText(
                 e.globalPosition().toPoint(),
-                f"{ev['time']}\n{self.ws.label(ev['src'])} → {self.ws.label(ev['dst'])}\n{v}\n{ev['status']}",
+                theme.tip(
+                    f"{ev['time']}\n{self.ws.label(ev['src'])} → {self.ws.label(ev['dst'])}\n{v}\n{ev['status']}"
+                ),
                 self,
             )
         else:
@@ -307,7 +309,9 @@ class LineChart(QWidget):
         hit = self._hit(e.position())
         if hit is not None:
             t, v, rid = self.points[hit]
-            QToolTip.showText(e.globalPosition().toPoint(), f"{t}\n余额 {v:,.2f} {self.unit}", self)
+            QToolTip.showText(
+                e.globalPosition().toPoint(), theme.tip(f"{t}\n余额 {v:,.2f} {self.unit}"), self
+            )
 
     def mousePressEvent(self, e):
         hit = self._hit(e.position())
@@ -389,7 +393,7 @@ class StationStrip(QWidget):
         h = self._hit(e.position())
         if h:
             QToolTip.showText(
-                e.globalPosition().toPoint(), f"{h[2]}\n基站 {h[3]}\n通话地 {h[5] or '—'}", self
+                e.globalPosition().toPoint(), theme.tip(f"{h[2]}\n基站 {h[3]}\n通话地 {h[5] or '—'}"), self
             )
 
     def mousePressEvent(self, e):

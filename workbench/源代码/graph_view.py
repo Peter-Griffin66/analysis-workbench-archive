@@ -48,7 +48,7 @@ class NodeItem(QGraphicsItem):
         self.highlight = False
         self.dim = False
         tip = view.describe(node)
-        self.setToolTip(tip)
+        self.setToolTip(theme.tip(tip))
         self.caption = QGraphicsSimpleTextItem(short(node["label"], 16 if kind == "person" else 14), self)
         f = QFont(theme.FONT, 10 if kind == "person" else 8)
         f.setBold(kind == "person")
@@ -260,7 +260,7 @@ class NetworkView(QGraphicsView):
                 if i in self.ws.event_by_id
             )
             item = EdgeItem(self, e, path, w, theme.KIND_COLOR[e["kind"]], dashed)
-            item.setToolTip(edge_tip(self.ws, e))
+            item.setToolTip(theme.tip(edge_tip(self.ws, e)))
             sc.addItem(item)
             if e.get("directed"):
                 size = 5 + w * 0.8

@@ -31,8 +31,10 @@ SORT = Qt.UserRole + 1
 ROW = Qt.UserRole + 2
 
 
-def label(text="", name="", wrap=False):
+def label(text="", name="", wrap=False, rich=False):
+    """Labels show text literally unless ``rich`` is set (only for markup written in this program)."""
     w = QLabel(text)
+    w.setTextFormat(Qt.RichText if rich else Qt.PlainText)
     if name:
         w.setObjectName(name)
     w.setWordWrap(wrap)
@@ -127,8 +129,10 @@ class RowsModel(QAbstractTableModel):
         if not index.isValid():
             return None
         row = self.rows[index.row()]
-        if role in (Qt.DisplayRole, Qt.ToolTipRole):
+        if role == Qt.DisplayRole:
             return str(self.value(row, index.column()))
+        if role == Qt.ToolTipRole:
+            return theme.tip(self.value(row, index.column()))
         if role == SORT:
             col = self.columns[index.column()]
             v = col[2](row) if len(col) > 2 else self.value(row, index.column())
@@ -198,7 +202,6 @@ class DataTable(QWidget):
         top.addWidget(self.export_button)
         lay.addLayout(top)
         lay.addWidget(self.view, 1)
-        QShortcut(QKeySequence.Find, self, activated=self.focus_search, context=Qt.WidgetWithChildrenShortcut)
 
     def focus_search(self):
         self.search.setFocus()
@@ -248,11 +251,30 @@ class DataTable(QWidget):
             menu.exec(self.view.viewport().mapToGlobal(pos))
 
     def export_csv(self):
+        from PySide6.QtWidgets import QMessageBox
+
         path, _ = QFileDialog.getSaveFileName(
-            self, "导出 CSV", str(Path.home() / "表格导出.csv"), "CSV (*.csv)"
+            self,
+            "导出 CSV",
+            str(Path.home() / "表格导出.csv"),
+            "CSV (*.csv)",
+            options=QFileDialog.DontConfirmOverwrite,
         )
         if not path:
             return
+        try:
+            n = self.write_csv(path)
+        except FileExistsError:
+            QMessageBox.information(
+                self, "导出 CSV", f"文件已存在，为避免覆盖已有证据文件，请换一个文件名：\n{path}"
+            )
+        except OSError as error:
+            QMessageBox.warning(self, "导出 CSV", f"无法写入文件：\n{path}\n\n{error}")
+        else:
+            QMessageBox.information(self, "导出 CSV", f"已导出 {n:,} 行：\n{path}")
+
+    def write_csv(self, path):
+        """Write the rows currently shown (after search/sort). Never overwrites an existing file."""
         cols = self.model.columns
         with open(path, "x", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f)
@@ -260,6 +282,7 @@ class DataTable(QWidget):
             for i in range(self.proxy.rowCount()):
                 row = self.proxy.index(i, 0).data(ROW)
                 w.writerow([csv_safe(self.model.value(row, c)) for c in range(len(cols))])
+        return self.proxy.rowCount()
 
 
 def csv_safe(v):

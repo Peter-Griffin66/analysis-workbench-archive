@@ -9,6 +9,7 @@
 运行文件面向 Windows 64 位；已自带 Python、Qt 和 Excel 导出所需依赖，无需另装 Python、Excel 或美亚分析大师。
 请保留 _internal、JSON 数据文件、导入模板.json 和测试数据文件夹与 EXE 的相对位置。整个解压文件夹可以移动。
 首次启动会在程序旁建立“工作区”文件夹（SQLite 数据库与分析快照）。删除该文件夹即可恢复初始状态。
+如果程序所在文件夹不能写入，工作区、快照和报告会改存到 %LOCALAPPDATA%\通联资金分析工作台。
 
 二、压缩包内容
 通联资金分析工作台.exe：免安装启动程序。
@@ -57,7 +58,7 @@ python 源代码\launcher.py
 python 源代码\launcher.py --charts
 python 源代码\launcher.py --cleaning
 python 源代码\launcher.py --legacy
-进入“源代码”目录运行 python -m unittest discover -p "test_*.py" -v 可执行回归测试（54 项）。
+进入“源代码”目录运行 python -m unittest discover -p "test_*.py" -v 可执行回归测试（65 项）。
 重新构建另需 PyInstaller 6.22.3；运行 python 源代码\build_portable.py，输出位于相邻的 build-output 文件夹。
 源代码\prepare_charts.py 可从随包“测试数据”重新生成 chart_data.json。
 

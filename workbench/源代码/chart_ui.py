@@ -31,6 +31,7 @@ from PySide6.QtWidgets import (
     QTextBrowser,
     QApplication,
 )
+import theme
 from chart_model import select_rows, build_view, measure
 from chart_canvas import ChartCanvas, fmt
 from chart_export import export_data
@@ -68,6 +69,7 @@ QLabel#overline{font-size:11px;color:#879dad;background:transparent;}
 
 def lbl(text="", name="", wrap=False):
     q = QLabel(text)
+    q.setTextFormat(Qt.PlainText)  # chart selections and file names come from Excel data
     q.setObjectName(name)
     q.setWordWrap(wrap)
     return q
@@ -576,7 +578,7 @@ class ChartPanel(QWidget):
             ]
             for j, t in enumerate(vals):
                 item = QTableWidgetItem(t)
-                item.setToolTip(t)
+                item.setToolTip(theme.tip(t))
                 self.table.setItem(i, j, item)
         self.detail_label.setText(f"来源明细  /  {len(rows):,} 条")
         self.filter_table(self.search.text())

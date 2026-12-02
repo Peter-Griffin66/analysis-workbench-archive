@@ -158,7 +158,7 @@ class RelationsPage(Page, EventsMixin):
             f"<span style='color:{theme.WARN}'>⚠ 需核对</span>　虚线＝身份候选匹配　灰色方框＝无对手账号的现金/费用　"
             "单击节点或连线查看明细，双击节点设为分析对象，右键更多操作，滚轮缩放"
         )
-        self.root.addWidget(label(legend, "muted", True))
+        self.root.addWidget(label(legend, "muted", True, rich=True))
 
     def refresh(self):
         s = self.scope()
@@ -1014,7 +1014,7 @@ class ContactsPage(Page, EventsMixin):
                     t = v / mx
                     it.setBackground(QColor(theme.ramp(t)))
                     it.setForeground(QColor("white" if t > 0.55 else theme.INK))
-                    it.setToolTip(f"{a} 与 {b} 共同联系对象 {v} 个")
+                    it.setToolTip(theme.tip(f"{a} 与 {b} 共同联系对象 {v} 个"))
                 self.matrix.setItem(i, j, it)
         self.matrix.resizeColumnsToContents()
         cols = [

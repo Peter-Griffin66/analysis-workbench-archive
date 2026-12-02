@@ -52,8 +52,8 @@ python 源代码/launcher.py --cleaning   # 直接打开数据清洗页
 python 源代码/launcher.py --legacy     # 旧版 17 条样本演示
 ```
 
-- 首次启动把随包示例（`chart_data.json` + `导入模板.json`）载入 `工作区/workbench.sqlite`；以后从数据库读取。“数据导入 → 恢复示例数据”可重置。
-- 测试：进入 `源代码` 运行 `python -m unittest discover -p "test_*.py" -v`（54 项）。
+- 首次启动把随包示例（`chart_data.json` + `导入模板.json`）载入 `工作区/workbench.sqlite`；以后从数据库读取。“数据导入 → 恢复示例数据”可重置。程序文件夹不可写时（如 Program Files、只读网络盘），工作区、快照和报告自动改存到用户数据目录（Windows：`%LOCALAPPDATA%\通联资金分析工作台`）。
+- 测试：进入 `源代码` 运行 `python -m unittest discover -p "test_*.py" -v`（65 项）。
 - 自检：`launcher.py --package-check`，检查数据哈希、全部页面、九种图表与各类导出。
 - Windows 免安装包：在 Windows x64、Python 3.12 下安装依赖和 PyInstaller 6.22.3，运行 `python 源代码\build_portable.py`。
 

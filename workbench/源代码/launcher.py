@@ -1,7 +1,6 @@
 """Portable application entry point and optional installation-free smoke check."""
 
 import os, sys, traceback
-from app_paths import ROOT
 
 
 def run():
@@ -24,5 +23,12 @@ if __name__ == "__main__":
     try:
         sys.exit(run())
     except Exception:
-        (ROOT / "启动错误.log").write_text(traceback.format_exc(), encoding="utf-8")
+        from app_paths import writable_dir
+
+        try:
+            log = writable_dir(".") / "启动错误.log"
+        except OSError:
+            log = None
+        if log:
+            log.write_text(traceback.format_exc(), encoding="utf-8")
         raise

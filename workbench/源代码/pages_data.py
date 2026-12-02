@@ -212,7 +212,14 @@ class ImportDialog(QDialog):
         self.setWindowTitle("导入 Excel：确认列映射")
         self.resize(900, 640)
         self.templates = importer.load_templates()
-        self.infos = [importer.inspect(p, self.templates) for p in paths]
+        self.infos, self.failed = [], []
+        for p in paths:
+            try:
+                self.infos.append(importer.inspect(p, self.templates))
+            except Exception as error:  # not a workbook, password protected, locked by Excel…
+                self.failed.append((Path(p).name, f"{type(error).__name__}: {error}"))
+        if not self.infos:
+            raise ValueError("\n".join(f"{n}：{e}" for n, e in self.failed) or "没有可导入的文件")
         lay = QVBoxLayout(self)
         lay.addWidget(label("确认每个文件的类型、人物标签和列对应关系", "h1"))
         lay.addWidget(
@@ -251,12 +258,18 @@ class ImportDialog(QDialog):
         top.addRow("方向规则", rule)
         outer.addLayout(top)
         note = label("", "notice", True)
+        note.setTextFormat(Qt.PlainText)
+        lines = []
         if info["template"]:
-            note.setText(f"已套用模板：{info['template']}")
+            lines.append(f"已套用模板：{info['template']}")
         elif info["suggested_rule"] == "amount_sign":
-            note.setText(
+            lines.append(
                 "该文件没有方向列，但金额有正负号。建议选择“按金额符号”。确认后每条记录都会标注此规则。"
             )
+        if info.get("duplicates"):
+            dup = "、".join(info["duplicates"])
+            lines.append(f"表头重复：{dup}。重复的列按出现顺序改名为“列名#2”等，全部保留。")
+        note.setText("\n".join(lines))
         note.setVisible(bool(note.text()))
         outer.addWidget(note)
         grid_box = QGroupBox("列对应关系")
@@ -447,15 +460,26 @@ class ImportPage(Page):
         self.import_paths(paths)
 
     def import_paths(self, paths, dialog=True):
-        d = ImportDialog(paths, self)
+        try:
+            d = ImportDialog(paths, self)
+        except Exception as error:
+            self.app.warn("无法导入", f"所选文件都无法读取，工作区未改变。\n\n{error}")
+            return 0
+        if d.failed:
+            self.app.warn(
+                "部分文件无法读取", "以下文件已跳过：\n\n" + "\n".join(f"{n}：{e}" for n, e in d.failed)
+            )
         if dialog and d.exec() != QDialog.Accepted:
             return 0
         self.app.busy(True)
         try:
             n = self.ws.import_inspections(d.results())
+        except Exception as error:
+            self.app.warn("导入失败", f"导入过程中出错，工作区未改变。\n\n{type(error).__name__}: {error}")
+            return 0
         finally:
             self.app.busy(False)
-        self.app.data_changed(f"已导入 {len(paths)} 个文件，{n:,} 条记录")
+        self.app.data_changed(f"已导入 {len(d.infos)} 个文件，{n:,} 条记录")
         return n
 
     def remove_selected(self):

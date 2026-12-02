@@ -29,7 +29,7 @@ from PySide6.QtWidgets import (
 
 import report
 import theme
-from app_paths import ROOT
+from app_paths import writable_dir
 from pages_analysis import (
     ChartsPage,
     ContactsPage,
@@ -218,7 +218,19 @@ class MainWindow(QMainWindow):
         QShortcut(QKeySequence("Ctrl+E"), self, activated=self.export_report)
         QShortcut(QKeySequence("F1"), self, activated=self.show_help)
         QShortcut(QKeySequence("F5"), self, activated=self.refresh_current)
-        QShortcut(QKeySequence("Ctrl+F"), self, activated=lambda: self.current_page().focus_search())
+        QShortcut(QKeySequence.Find, self, activated=self.focus_search)
+
+    def focus_search(self):
+        """Ctrl+F: search box of the table that has focus, otherwise the page's main table."""
+        from widgets import DataTable
+
+        w = QApplication.focusWidget()
+        while w is not None and not isinstance(w, DataTable):
+            w = w.parentWidget()
+        if w is not None and w.search.isVisible():
+            w.focus_search()
+        else:
+            self.current_page().focus_search()
 
     # ------------------------------------------------------------ scope
     def fill_filters(self):
@@ -230,11 +242,15 @@ class MainWindow(QMainWindow):
             self.person.addItem(p, p)
         self.person.setCurrentIndex(max(0, self.person.findData(current)))
         a, b = self.ws.date_span()
+        old = getattr(self, "span", None)
+        current = (self.start.date().toString("yyyy-MM-dd"), self.end.date().toString("yyyy-MM-dd"))
         self.span = (a, b)
-        if not getattr(self, "dates_set", False):
+        if old is None or current == old:
+            # first start, or the user was looking at everything: follow the data's full span
             self.start.setDate(QDate.fromString(a, "yyyy-MM-dd"))
             self.end.setDate(QDate.fromString(b, "yyyy-MM-dd"))
-            self.dates_set = True
+        elif a < current[0] or b > current[1]:
+            self.status(f"数据时间范围为 {a} 至 {b}，超出当前日期筛选；点“全部时间”查看全部。", 15000)
         self.case_label.setText(
             f"{len(self.ws.files)} 份源表 · {len(self.ws.records):,} 条记录 · {len(self.ws.people)} 人 · {self.ws.store.meta('origin', '自定义数据')}"
         )
@@ -344,6 +360,9 @@ class MainWindow(QMainWindow):
     def status(self, text, ms=8000):
         self.statusBar().showMessage(text, ms)
 
+    def warn(self, title, text):
+        QMessageBox.warning(self, title, text)
+
     def data_summary(self):
         s = self.scope()
         return f"当前范围：{s['person'] or '全部人物'} · {s['start']} 至 {s['end']} · 原始文件只读 · F1 查看颜色与快捷键"
@@ -356,13 +375,11 @@ class MainWindow(QMainWindow):
             self.status(message)
 
     def export_dir(self):
-        d = ROOT / "报告导出"
-        d.mkdir(exist_ok=True)
-        return d
+        return writable_dir("报告导出")
 
     # ------------------------------------------------------------ snapshots
     def snapshot_dir(self):
-        d = ROOT / "工作区" / "分析快照"
+        d = writable_dir("工作区") / "分析快照"
         d.mkdir(parents=True, exist_ok=True)
         return d
 
