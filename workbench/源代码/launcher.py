@@ -9,6 +9,11 @@ def run():
         from package_check import check
 
         return check()
+    if "--preview" in sys.argv:
+        # optimized interface preview (ui_shell.py)
+        from ui_shell import main as preview
+
+        return preview()
     if "--legacy" in sys.argv:
         # the original 17-row interaction demo, kept for reference
         from demo_app import main

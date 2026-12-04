@@ -223,8 +223,10 @@ class ChartPanel(QWidget):
         sl.addWidget(self.source_note)
         sl.addWidget(btn("图表与口径说明", self.about))
         body.addWidget(side)
+        self.sidebar = side
         main = QWidget()
         ml = QVBoxLayout(main)
+        self.main_layout = ml
         ml.setContentsMargins(18, 12, 18, 10)
         ml.setSpacing(8)
         body.addWidget(main, 1)

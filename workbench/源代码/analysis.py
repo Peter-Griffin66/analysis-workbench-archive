@@ -74,8 +74,12 @@ def network(
     min_count=1,
     min_amount=0,
     show_pseudo=True,
+    group_unnamed=False,
 ):
     """Nodes and aggregated edges around ``person`` (or between all imported people).
+
+    ``group_unnamed`` folds counterparties without any recorded name into one "未登记号码 ×N" node,
+    so the picture shows the people an analyst can identify first.
 
     To keep the picture readable each node shows at most ``top_n`` counterparties per record type;
     the rest fold into one "其余 N 个对手" node that still carries every event id."""
@@ -113,7 +117,22 @@ def network(
                     outer = [k for k in ks if k not in inner]
                     shown, rest = inner + outer[:top_n], outer[top_n:]
                 else:
+                    unnamed = []
+                    if group_unnamed:
+                        other_of = lambda k: k[1] if k[0] == node else k[0]  # noqa: E731
+                        unnamed = [
+                            k
+                            for k in ks
+                            if other_of(k).startswith("x:")
+                            and not ws.entities.peer_names.get(other_of(k)[2:])
+                        ]
+                        ks = [k for k in ks if k not in unnamed]
                     shown, rest = ks[:top_n], ks[top_n:]
+                    if unnamed:
+                        word = "号码" if kind == "calls" else "账户"
+                        folded[f"o:{kind}:{node}|未登记{word} ×{len(unnamed)}"] = dict(
+                            node=node, kind=kind, edges=unnamed
+                        )
                 for k in shown:
                     keep_edges.add(k)
                     other = k[1] if k[0] == node else k[0]

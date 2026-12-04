@@ -432,12 +432,20 @@ def radial_layout(nodes, edges, center):
         ring = by_level[level]
         if level == 1:
             ring.sort(key=lambda n: (order_rank[n["kind"]], -float(n["amount"]), -n["calls"]))
+            # spread the large nodes (imported people, cash boxes) evenly around the ring
+            big = [n for n in ring if n["kind"] in ("person", "pseudo")]
+            small = [n for n in ring if n["kind"] not in ("person", "pseudo")]
             count = len(ring)
-            radius = max(200, 30 * count / math.pi)
+            slots = [None] * count
+            for i, n in enumerate(big):
+                slots[round(i * count / len(big)) % count] = n
+            rest = iter(small)
+            ring = [n if n is not None else next(rest) for n in slots]
+            radius = max(230, 34 * count / math.pi)
             for i, n in enumerate(ring):
                 a = -math.pi / 2 + 2 * math.pi * i / count
                 angles[n["key"]] = a
-                pos[n["key"]] = QPointF(radius * math.cos(a), radius * 0.72 * math.sin(a))
+                pos[n["key"]] = QPointF(radius * math.cos(a), radius * 0.8 * math.sin(a))
         else:
             groups = {}
             for n in ring:
